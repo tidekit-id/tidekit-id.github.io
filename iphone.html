@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Snaptide" />
+  <meta name="theme-color" content="#FBF7EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+  <title>Snaptide iPhone</title>
+  <link rel="icon" href="https://tidekit-id.github.io/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FBF7EF;
+      --bg2: #F4EBDA;
+      --card: #FFFFFF;
+      --ink: #16130E;
+      --muted: #6B645A;
+      --line: #EAE1D0;
+      --matcha1: #C9DB9C;
+      --matcha2: #8FAE5D;
+      --on-matcha: #1A2410;
+      --link: #52702C;
+      --soft: #EEF3DE;
+      --soft2: #F4F0E6;
+      --wave: #DCE7BD;
+      --ok-bg: #E7F4EC;
+      --ok-fg: #1B6E3D;
+      --err-bg: #FBE9EA;
+      --err-fg: #A8231B;
+      --wait-bg: #FBF0D9;
+      --wait-fg: #855B00;
+      --info-bg: #EAF0FB;
+      --info-fg: #1F4F94;
+      --shadow: 0 1px 2px rgba(60, 45, 20, .05), 0 12px 32px rgba(60, 45, 20, .08);
+      --shadow-sm: 0 3px 10px rgba(60, 45, 20, .05);
+      --sheet: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141311;
+        --bg2: #1E1B16;
+        --card: #1F1D19;
+        --ink: #F5F0E6;
+        --muted: #ADA595;
+        --line: #2E2A23;
+        --link: #B9D383;
+        --soft: #2A3319;
+        --soft2: #26231D;
+        --wave: #2F3A1E;
+        --ok-bg: #1C3326;
+        --ok-fg: #7FD9A3;
+        --err-bg: #3A2224;
+        --err-fg: #FF9C94;
+        --wait-bg: #382D15;
+        --wait-fg: #F2C66B;
+        --info-bg: #1E2839;
+        --info-fg: #9CC1F5;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
+        --shadow-sm: 0 3px 10px rgba(0, 0, 0, .25);
+        --sheet: #1F1D19;
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      min-height: 100dvh;
+    }
+    button, input, select { font-family: inherit; }
+
+    .app {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+    .brand img { width: 30px; height: 30px; border-radius: 9px; }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      min-height: 44px;
+    }
+    .sub-row strong { color: var(--ink); font-weight: 700; }
+    .akun-mini { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--link);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Kartu gerbang: login / lisensi */
+    .gate {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .gate[hidden] { display: none; }
+    .gate h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.01em; }
+    .gate p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .gate p:last-child { margin-bottom: 0; }
+    .gate .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gate .field { margin-bottom: 10px; }
+    .gate .pesan { font-size: 13px; padding: 9px 11px; border-radius: 12px; margin-bottom: 10px; line-height: 1.4; }
+    .gate .pesan:last-child { margin-bottom: 0; }
+    .gate .row .pill { padding: 0 10px; font-size: 14px; }
+    .gate .pesan.err { background: var(--err-bg); color: var(--err-fg); }
+    .gate .pesan.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .gate .pesan.info { background: var(--soft); color: var(--ink); }
+
+    .pill {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 0;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 0 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .pill.u { background: linear-gradient(135deg, var(--matcha1), var(--matcha2)); color: var(--on-matcha); box-shadow: 0 6px 18px rgba(110, 140, 60, .3), inset 0 1px 0 rgba(255, 255, 255, .45); }
+    .pill.d { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+    .pill:disabled { opacity: .55; cursor: not-allowed; }
+    .pill + .pill, .row + .pill, .pill + .row { margin-top: 8px; }
+    .g-logo { width: 18px; height: 18px; background: #fff; border-radius: 50%; padding: 2px; }
+
+    .pipeline-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .step { display: flex; align-items: center; gap: 14px; }
+    .step-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--soft2);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-ico.active { background: var(--soft); color: var(--link); }
+    .step-ico.warm { background: var(--wait-bg); color: var(--wait-fg); }
+    .step-ico.blue { background: var(--info-bg); color: var(--info-fg); }
+
+    .step-title { font-weight: 700; font-size: 15px; }
+    .step-sub { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.35; word-break: break-word; }
+
+    .connector { width: 2px; height: 18px; background: var(--line); margin: 4px 0 4px 21px; border-radius: 2px; }
+    .connector.active { background: var(--matcha2); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .stat-card { background: var(--card); border-radius: 16px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow-sm); }
+    .stat-val { font-size: 17px; font-weight: 800; }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .wave-wrap { margin: auto -18px 14px; pointer-events: none; }
+    .wave-wrap svg { display: block; width: 100%; height: 34px; }
+
+    .cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--matcha1), var(--matcha2));
+      color: var(--on-matcha);
+      font-size: 17px;
+      font-weight: 800;
+      padding: 17px 20px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(110, 140, 60, .32), inset 0 1px 0 rgba(255, 255, 255, .45);
+      cursor: pointer;
+    }
+    .cta-btn:active { transform: scale(0.985); }
+    .cta-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--on-matcha); display: inline-block; opacity: .8; }
+
+    .notice {
+      background: var(--wait-bg);
+      color: var(--wait-fg);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .notice.show { display: block; }
+
+    /* Bottom sheet */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 19, 14, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 20;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 460px;
+      margin: 0 auto;
+      max-height: 88dvh;
+      background: var(--sheet);
+      color: var(--ink);
+      border-radius: 24px 24px 0 0;
+      transform: translateY(105%);
+      transition: transform 0.24s ease;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
+      visibility: hidden;
+    }
+    .sheet.open { transform: translateY(0); visibility: visible; }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sheet-head h2 { margin: 0; font-size: 17px; }
+    .btn-sm {
+      border: 1px solid var(--line);
+      background: var(--soft2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0 16px;
+      min-height: 40px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm.primary { background: linear-gradient(135deg, var(--matcha1), var(--matcha2)); border-color: transparent; color: var(--on-matcha); }
+
+    .sheet-body { padding: 14px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; }
+    .sec { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 8px; }
+    .sec:first-child { margin-top: 2px; }
+    .box { background: var(--soft2); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; font-size: 14px; line-height: 1.45; }
+    .box b { font-weight: 800; }
+    .box .kecil { font-size: 12.5px; color: var(--muted); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .paket { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 12px 14px; margin-bottom: 8px; background: var(--card); }
+    .paket-info { flex: 1; min-width: 0; }
+    .paket-nama { font-weight: 800; font-size: 15px; }
+    .paket-harga { font-size: 13.5px; font-weight: 700; color: var(--link); }
+    .paket-ket { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .paket a, .paket button { flex-shrink: 0; width: auto; min-height: 42px; font-size: 13.5px; padding: 0 14px; }
+    .bayar { background: var(--soft); border-radius: 16px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; margin: 6px 0 10px; }
+    .norek { font-size: 18px; font-weight: 800; letter-spacing: .02em; }
+
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 13px; padding: 20px 8px; }
+    .pcard { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); }
+    .pcard img { width: 100%; height: 110px; object-fit: cover; display: block; background: var(--soft2); }
+    .pcard-meta { padding: 8px; }
+    .pcard-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pcard-size { font-size: 11px; color: var(--muted); margin: 2px 0 6px; }
+    .badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.err { background: var(--err-bg); color: var(--err-fg); }
+    .badge.wait { background: var(--wait-bg); color: var(--wait-fg); }
+
+    .log-box {
+      background: var(--soft2);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      max-height: 150px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+    .log-box div { margin-bottom: 4px; word-break: break-word; }
+
+    .client-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      min-height: 56px;
+    }
+    .client-bar-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .client-bar-name { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 1px; }
+    .client-bar-name.kosong { color: var(--muted); font-weight: 600; }
+    .client-bar-edit { font-size: 13px; font-weight: 700; color: var(--link); white-space: nowrap; }
+
+    .secondary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .secondary-pill {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0 12px;
+      min-height: 46px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qr-card {
+      background: linear-gradient(180deg, #E3ECC8, #FBF7EF 60%);
+      border: 1px solid #EAE1D0;
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      color: #16130E;
+    }
+    .qr-brand { font-size: 12px; font-weight: 800; color: #52702C; letter-spacing: 0.08em; text-transform: uppercase; }
+    .qr-client { font-size: 22px; font-weight: 800; margin: 4px 0 14px; letter-spacing: -0.02em; }
+    .qr-frame { display: inline-block; background: #fff; padding: 12px; border-radius: 18px; box-shadow: 0 6px 18px rgba(110, 140, 60, 0.18); }
+    .qr-frame img { display: block; width: 210px; height: 210px; }
+    .qr-caption { font-size: 13px; color: #4A453D; margin-top: 12px; font-weight: 600; }
+    .qr-url { font-size: 11.5px; color: var(--muted); background: var(--soft2); border-radius: 10px; padding: 8px 10px; word-break: break-all; margin-bottom: 12px; }
+    .qr-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .qr-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0 10px;
+      min-height: 46px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qr-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .qr-btn.primary { width: 100%; background: linear-gradient(135deg, var(--matcha1), var(--matcha2)); border-color: transparent; color: var(--on-matcha); margin-bottom: 10px; }
+    .qr-note { font-size: 12px; color: var(--muted); line-height: 1.4; text-align: center; }
+
+    input[type="file"] { display: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><img src="https://tidekit-id.github.io/logo.svg" alt="" />Snaptide</div>
+      <button id="btnSettings" class="icon-btn" aria-label="Akun, lisensi &amp; pengaturan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09A1.65 1.65 0 0 0 9 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="sub-row">
+      <span id="akunMini" class="akun-mini">Mode <strong>iPhone Upload</strong></span>
+      <button id="btnCameraQuick" class="link-btn">Ambil foto</button>
+    </div>
+
+    <!-- Login Google & lisensi. Isi diganti sesuai keadaan. -->
+    <section id="gate" class="gate" aria-live="polite">
+      <h3>Menyiapkan Snaptide…</h3>
+      <p>Sebentar, memuat pengaturan.</p>
+    </section>
+
+    <div id="clientBar" class="client-bar" role="button" tabindex="0" aria-label="Ubah nama klien">
+      <div>
+        <div class="client-bar-label">Acara / Klien</div>
+        <div id="clientNameDisplay" class="client-bar-name kosong">Ketuk untuk isi nama klien</div>
+      </div>
+      <div class="client-bar-edit">Ubah</div>
+    </div>
+
+    <div id="reauthNotice" class="notice">
+      Sambungan Google berakhir. Ketuk tombol hijau di bawah untuk menyambungkan lagi. Foto yang menunggu akan dikirim setelahnya.
+    </div>
+
+    <div class="pipeline-card">
+      <div class="step">
+        <div id="icoCam" class="step-ico active">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </div>
+        <div>
+          <div id="camTitle" class="step-title">Siap pilih foto iPhone</div>
+          <div id="camSub" class="step-sub">Pilih 1 atau banyak foto dari Galeri / File</div>
+        </div>
+      </div>
+
+      <div id="conn1" class="connector active"></div>
+
+      <div class="step">
+        <div class="step-ico warm">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="step-title">iPhone ini</div>
+          <div id="devSub" class="step-sub">Otomatis ubah ke JPEG • 800–1000 KB</div>
+        </div>
+      </div>
+
+      <div id="conn2" class="connector"></div>
+
+      <div class="step">
+        <div id="icoDrv" class="step-ico blue">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="step-title">Google Drive Anda</div>
+          <div id="drvSub" class="step-sub">Masuk dengan Google dulu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div id="statDone" class="stat-val">0</div>
+        <div class="stat-lbl">Terkirim</div>
+      </div>
+      <div class="stat-card">
+        <div id="statQueue" class="stat-val">0</div>
+        <div class="stat-lbl">Menunggu</div>
+      </div>
+      <div class="stat-card">
+        <div id="statTarget" class="stat-val">800–1000</div>
+        <div class="stat-lbl">KB Target</div>
+      </div>
+    </div>
+
+    <div class="wave-wrap">
+      <svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,18 C90,0 160,36 260,16 C330,2 370,12 400,18 L400,34 L0,34 Z" fill="var(--wave)"></path>
+      </svg>
+    </div>
+
+    <button id="btnPick" class="cta-btn">
+      <span class="dot"></span>
+      <span id="btnPickText">Pilih Foto &amp; Upload</span>
+    </button>
+
+    <div class="secondary-actions">
+      <button id="btnQr" class="secondary-pill">QR Galeri</button>
+      <button id="btnGallery" class="secondary-pill">Foto acara</button>
+    </div>
+
+    <input id="fileInput" type="file" accept="image/*" multiple />
+    <input id="camInput" type="file" accept="image/*" capture="environment" />
+  </div>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- Sheet: Galeri & Log -->
+  <div id="sheetGallery" class="sheet" role="dialog" aria-label="Foto acara ini">
+    <div class="sheet-head">
+      <h2>Foto acara ini</h2>
+      <button class="btn-sm" data-close>Tutup</button>
+    </div>
+    <div class="sheet-body">
+      <div id="gallery" class="gallery">
+        <div class="empty">Belum ada foto yang diupload. Ketuk <strong>Pilih Foto &amp; Upload</strong>.</div>
+      </div>
+      <button id="btnRetry" class="pill d" hidden>Kirim ulang foto yang gagal</button>
+      <div class="sec">Catatan</div>
+      <div id="logBox" class="log-box"><div>[siap] Menunggu foto dari iPhone...</div></div>
+    </div>
+  </div>
+
+  <!-- Sheet: Akun, Lisensi & Pengaturan -->
+  <div id="sheetSettings" class="sheet" role="dialog" aria-label="Pengaturan Snaptide">
+    <div class="sheet-head">
+      <h2>Pengaturan</h2>
+      <button id="btnSaveClose" class="btn-sm primary">Simpan</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sec">Acara</div>
+      <div class="field">
+        <label for="clientName">Nama Klien / Acara (jadi nama folder di Drive)</label>
+        <input id="clientName" type="text" maxlength="120" placeholder="Contoh: Akad Budi & Ani" autocomplete="off" />
+      </div>
+
+      <div class="sec">Akun Google</div>
+      <div id="akunBox" class="box">Belum masuk.</div>
+      <button id="btnAkun" class="pill d">Masuk dengan Google</button>
+
+      <div class="sec">Lisensi</div>
+      <div id="lisensiBox" class="box">Belum ada lisensi.</div>
+      <div class="field">
+        <label for="namaVendor">Nama studio / vendor</label>
+        <input id="namaVendor" type="text" maxlength="60" placeholder="Contoh: Lensa Senja Studio" autocomplete="organization" />
+      </div>
+      <button id="btnCekBayar" class="pill d">Cek pembayaran</button>
+      <button id="btnPaketDariSetelan" class="pill d">Lihat paket &amp; cara bayar</button>
+
+      <div class="sec">Ukuran foto</div>
+      <div class="field-row">
+        <div class="field">
+          <label for="targetMaxKB">Batas Maks (KB)</label>
+          <input id="targetMaxKB" type="number" min="200" max="3000" step="50" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="maxWidth">Lebar Maks (px)</label>
+          <input id="maxWidth" type="number" min="800" max="4000" step="100" inputmode="numeric" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet: Paket & bayar -->
+  <div id="sheetPaket" class="sheet" role="dialog" aria-label="Paket Snaptide">
+    <div class="sheet-head">
+      <h2>Paket Snaptide</h2>
+      <button class="btn-sm" data-close>Tutup</button>
+    </div>
+    <div class="sheet-body">
+      <div id="daftarPaket"></div>
+      <div class="bayar">
+        Transfer ke <b>SeaBank</b><br />
+        <span class="norek">901539791010</span><br />
+        a.n. <b>M. Isra Hasan</b><br />
+        Lalu kirim bukti transfer lewat WhatsApp (tombol <b>Pesan</b> di atas). Setelah penjual mengonfirmasi, ketuk <b>Cek pembayaran</b>. Satu lisensi per Gmail, berlaku di iPhone dan Android.
+      </div>
+      <button id="btnCekBayar2" class="pill u">Cek pembayaran</button>
+    </div>
+  </div>
+
+  <!-- Sheet: QR Galeri Tamu -->
+  <div id="sheetQr" class="sheet" role="dialog" aria-label="QR Galeri Tamu">
+    <div class="sheet-head">
+      <h2>QR Galeri Tamu</h2>
+      <button class="btn-sm" data-close>Tutup</button>
+    </div>
+    <div class="sheet-body">
+      <div class="qr-card">
+        <div class="qr-brand">Snaptide</div>
+        <div id="qrClientTitle" class="qr-client">Acara</div>
+        <div class="qr-frame">
+          <img id="qrImg" alt="QR Code Galeri Tamu" />
+        </div>
+        <div class="qr-caption">Pindai untuk melihat foto acara</div>
+      </div>
+      <div id="qrUrlText" class="qr-url"></div>
+      <button id="btnSaveQrCard" class="qr-btn primary">Simpan Kartu QR (PNG)</button>
+      <div class="qr-btns">
+        <button id="btnCopyQrLink" class="qr-btn">Salin Link</button>
+        <button id="btnOpenGallery" class="qr-btn">Buka Galeri</button>
+      </div>
+      <div class="qr-note">Folder klien ini otomatis dibuka "siapa saja yang punya link: lihat", supaya tamu bisa melihat tanpa login. Folder dan foto lain di Drive Anda tetap pribadi.</div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= Tetapan ================= */
+    const KONFIG_URL = 'https://tidekit-id.github.io/config.json';
+    const GALERI = 'https://tidekit-id.github.io/g/';
+    const GIS_URL = 'https://accounts.google.com/gsi/client';
+    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+    const SCOPE = DRIVE_SCOPE + ' openid email';
+    const DRIVE = 'https://www.googleapis.com/drive/v3';
+    const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id';
+    const USERINFO = 'https://openidconnect.googleapis.com/v1/userinfo';
+    const FOLDER_MIME = 'application/vnd.google-apps.folder';
+    const NAMA_AKAR = 'Snaptide';
+    const TZ = 'Asia/Makassar';
+    const ENAM_JAM = 6 * 3600 * 1000;
+    // Kunci PUBLIK lisensi (sama dengan aplikasi Android, Lisensi.kt). Kunci privat hanya ada di Drive penjual.
+    const KUNCI_PUBLIK = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq46T+utczMjhijQsPWJxs/5RLshFROei9m1S2p87Lj+qYHvhwBBuhJyB9xmYHaNu/FSOIsu3WgAJ2R2oV+qViWeyDgRgd9qj3t3KGhEWhkxGNAw1DxC2ZJVUmI9tnW0HbENz5O7yw5MpiRy/blSFwVid9iAGnvamofsO5+18UEiFJBQ8TxgrMO2NjA4/02fVCb0oN8+iZexqas1LLH1s6w19qAwh4djMkIXzowP0C2nhGSWqAZacCAUcr6snFXy4bZF56L2yoYozRaSFF1gQlTyMI1DHnpV8MPCq09HcID/rWLRFE7ozESe1ET8af6lFOA1WQnz2zWNDGKqRA7M7vQIDAQAB';
+
+    // Sama dengan Bayar.kt di aplikasi Android.
+    const BAYAR = { bank: 'SeaBank', norek: '901539791010', atasNama: 'M. Isra Hasan', wa: '6282357842732' };
+    const PAKET = [
+      { nama: '1 event', harga: 'Rp 50.000', ket: 'aktif 2 hari: hari acara + besoknya' },
+      { nama: '1 bulan', harga: 'Rp 300.000', ket: '' },
+      { nama: '3 bulan', harga: 'Rp 800.000', ket: 'hemat Rp 100.000' },
+      { nama: '1 tahun', harga: 'Rp 3.000.000', ket: 'hemat Rp 600.000' },
+      { nama: 'Gratis 7 hari', harga: 'Rp 0', ket: 'Coba dulu di 1 acara, sekali per Gmail' },
+    ];
+
+    const LS = {
+      cfg: 'snaptide_iphone_cfg_v2',
+      konfig: 'snaptide_iphone_konfig',
+      akun: 'snaptide_iphone_akun',
+      token: 'snaptide_iphone_token',
+      lisensi: 'snaptide_iphone_lisensi',
+      cek: 'snaptide_iphone_cek_lisensi',
+      hari: 'snaptide_iphone_hari_server',
+      folder: 'snaptide_iphone_folder',
+    };
+    const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+    const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    const el = (id) => document.getElementById(id);
+    const ui = {
+      btnPick: el('btnPick'), btnPickText: el('btnPickText'), btnCameraQuick: el('btnCameraQuick'),
+      btnGallery: el('btnGallery'), btnQr: el('btnQr'), clientBar: el('clientBar'), clientNameDisplay: el('clientNameDisplay'),
+      btnSettings: el('btnSettings'), btnSaveClose: el('btnSaveClose'), fileInput: el('fileInput'), camInput: el('camInput'),
+      backdrop: el('backdrop'), sheetGallery: el('sheetGallery'), sheetSettings: el('sheetSettings'), sheetQr: el('sheetQr'),
+      sheetPaket: el('sheetPaket'), daftarPaket: el('daftarPaket'),
+      qrClientTitle: el('qrClientTitle'), qrImg: el('qrImg'), qrUrlText: el('qrUrlText'),
+      btnSaveQrCard: el('btnSaveQrCard'), btnCopyQrLink: el('btnCopyQrLink'), btnOpenGallery: el('btnOpenGallery'),
+      gallery: el('gallery'), logBox: el('logBox'), btnRetry: el('btnRetry'), gate: el('gate'), reauthNotice: el('reauthNotice'),
+      akunMini: el('akunMini'), conn2: el('conn2'), drvSub: el('drvSub'), devSub: el('devSub'),
+      camTitle: el('camTitle'), camSub: el('camSub'), statDone: el('statDone'), statQueue: el('statQueue'), statTarget: el('statTarget'),
+      clientName: el('clientName'), namaVendor: el('namaVendor'), targetMaxKB: el('targetMaxKB'), maxWidth: el('maxWidth'),
+      akunBox: el('akunBox'), btnAkun: el('btnAkun'), lisensiBox: el('lisensiBox'), btnCekBayar: el('btnCekBayar'),
+      btnCekBayar2: el('btnCekBayar2'), btnPaketDariSetelan: el('btnPaketDariSetelan'),
+    };
+
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    /* ================= Keadaan ================= */
+    const st = {
+      konfig: null,          // {lisensi, iosClientId}
+      konfigGalat: '',
+      akun: lsGet(LS.akun, null),        // {email}
+      token: lsGet(LS.token, null),      // {akses, sampai, email}
+      lisensiTeks: lsGet(LS.lisensi, ''),
+      lisensi: null,                     // hasil bacaLisensi
+      perluSambung: false,               // token habis & tidak bisa diperbarui diam-diam
+      pesanGerbang: null,                // {jenis, teks}
+      sibukGerbang: '',
+      gisSiap: false,
+    };
+
+    /* ================= Pengaturan lokal ================= */
+    function loadCfg() {
+      const c = lsGet(LS.cfg, {}) || {};
+      ui.clientName.value = c.clientName || '';
+      ui.namaVendor.value = c.namaVendor || '';
+      ui.targetMaxKB.value = c.targetMaxKB || 1000;
+      ui.maxWidth.value = c.maxWidth || 2560;
+      refreshStatus();
+    }
+    function saveCfg() {
+      lsSet(LS.cfg, {
+        clientName: ui.clientName.value.trim(),
+        namaVendor: ui.namaVendor.value.trim(),
+        targetMaxKB: Number(ui.targetMaxKB.value) || 1000,
+        maxWidth: Number(ui.maxWidth.value) || 2560,
+      });
+      refreshStatus();
+    }
+    function namaKlien() { return ui.clientName.value.trim().slice(0, 120); }
+    function namaVendor() { return ui.namaVendor.value.trim().slice(0, 60); }
+
+    /* ================= Tanggal (WITA) ================= */
+    function hariHp() {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    }
+    /** Tanggal untuk cek lisensi: tanggal HP, tapi tidak pernah lebih awal dari tanggal server Google terakhir yang tercatat. */
+    function hariIni() {
+      const hp = hariHp();
+      const t = lsGet(LS.hari, null);
+      return (typeof t === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t) && t > hp) ? t : hp;
+    }
+    function catatHari(resp) {
+      try {
+        const d = resp.headers.get('date'); if (!d) return;
+        const t = new Date(d); if (isNaN(t)) return;
+        const h = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
+        const lama = lsGet(LS.hari, '');
+        if (!lama || h > lama) lsSet(LS.hari, h);
+      } catch {}
+    }
+    function tglIndo(iso) {
+      const b = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const p = String(iso || '').split('-').map(Number);
+      return p.length === 3 && p[1] ? `${p[2]} ${b[p[1] - 1]} ${p[0]}` : String(iso || '');
+    }
+    function sisaHari(sampai) {
+      const a = Date.parse(hariIni() + 'T00:00:00Z'), b = Date.parse(sampai + 'T00:00:00Z');
+      return isNaN(a) || isNaN(b) ? -1 : Math.round((b - a) / 86400000);
+    }
+
+    /* ================= Lisensi (sama dengan Lisensi.kt & Lisensi.gs) ================= */
+    /** Gmail: titik, +label, googlemail.com diabaikan. Non-Gmail hanya huruf kecil. Sama dengan normal_() di server. */
+    function normal(e) {
+      e = String(e || '').trim().toLowerCase();
+      const i = e.lastIndexOf('@'); if (i < 1) return e;
+      let u = e.slice(0, i), d = e.slice(i + 1);
+      if (d === 'gmail.com' || d === 'googlemail.com') { u = u.split('+')[0].replace(/\./g, ''); d = 'gmail.com'; }
+      return u + '@' + d;
+    }
+    function cocokAkun(info, email) { return !!(info && info.email && email && normal(info.email) === normal(email)); }
+
+    function b64Bytes(s) {
+      s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+      const bin = atob(s); const a = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      return a;
+    }
+    let kunciPublikP = null;
+    function kunciPublik() {
+      if (!kunciPublikP) kunciPublikP = crypto.subtle.importKey('spki', b64Bytes(KUNCI_PUBLIK), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+      return kunciPublikP;
+    }
+    /**
+     * "SNAP1.<data>.<ttd>" → {nama, email, sampai, paket} atau null (tidak sah).
+     * ttd = RSA-SHA256 PKCS#1 v1.5 atas teks <data> (ASCII base64url), sama dengan tandatangan_() di Lisensi.gs.
+     */
+    async function bacaLisensi(teks) {
+      const t = String(teks || '').replace(/\s/g, '');
+      const m = /^SNAP1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(t);
+      if (!m) return null;
+      try {
+        const ok = await crypto.subtle.verify({ name: 'RSASSA-PKCS1-v1_5' }, await kunciPublik(), b64Bytes(m[2]), new TextEncoder().encode(m[1]));
+        if (!ok) return null;
+        const j = JSON.parse(new TextDecoder().decode(b64Bytes(m[1])));
+        const x = String(j.x || '');
+        if (j.v !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return null;
+        return { nama: String(j.n || ''), email: String(j.e || '').trim().toLowerCase(), sampai: x, paket: String(j.p || ''), teks: t };
+      } catch { return null; }
+    }
+    /** Lisensi sah untuk akun yang sedang masuk: tanda tangan benar, Gmail sama, belum lewat (WITA). */
+    function lisensiOk() {
+      const l = st.lisensi;
+      return !!(l && st.akun && cocokAkun(l, st.akun.email) && l.sampai >= hariIni());
+    }
+
+    async function simpanLisensi(teks) {
+      const l = await bacaLisensi(teks);
+      if (!l) return null;
+      st.lisensi = l; st.lisensiTeks = l.teks; lsSet(LS.lisensi, l.teks);
+      log(`Lisensi: ${l.paket || 'aktif'} s.d. ${l.sampai} (${l.email})`);
+      return l;
+    }
+
+    async function mintaServer(aksi, email, nama) {
+      const u = st.konfig && st.konfig.lisensi;
+      if (!u) return { ok: false, kunci: '', pesan: 'Server lisensi belum siap. Hubungi penjual Snaptide.' };
+      const q = 'aksi=' + encodeURIComponent(aksi) + '&email=' + encodeURIComponent(email) + '&nama=' + encodeURIComponent(nama || '');
+      try {
+        const r = await fetch(u + (u.includes('?') ? '&' : '?') + q, { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        return { ok: !!j.ok, kunci: String(j.kunci || ''), sampai: String(j.sampai || ''), pesan: String(j.pesan || '') };
+      } catch (e) {
+        return { ok: false, kunci: '', pesan: 'Tidak bisa menghubungi server lisensi. Periksa internet lalu coba lagi.' };
+      }
+    }
+
+    /** Ambil kunci terbaru (setelah penjual menandai Lunas). Otomatis tiap 6 jam; paksa = dari tombol. */
+    async function cekPembayaran(paksa) {
+      const email = st.akun && st.akun.email;
+      if (!email) { if (paksa) gerbangPesan('err', 'Masuk dengan Google dulu, supaya lisensi dicari untuk Gmail Anda.'); return; }
+      const sekarang = Date.now();
+      const terakhir = lsGet(LS.cek, {}) || {};
+      if (!paksa && terakhir.email === normal(email) && sekarang - (terakhir.waktu || 0) < ENAM_JAM) return;
+      lsSet(LS.cek, { email: normal(email), waktu: sekarang });
+      if (paksa) { st.pesanGerbang = null; st.sibukGerbang = 'Memeriksa pembayaran…'; render(); }
+      const j = await mintaServer('ambil', email, namaVendor());
+      st.sibukGerbang = '';
+      const baru = j.ok ? await bacaLisensi(j.kunci) : null;
+      const lama = cocokAkun(st.lisensi, email) ? st.lisensi : null;
+      if (baru && cocokAkun(baru, email) && (!lama || baru.sampai > lama.sampai)) {
+        await simpanLisensi(baru.teks);
+        // Kunci yang sudah lewat dijelaskan oleh kartu "Lisensi sudah habis"; pesan hanya untuk yang aktif.
+        if (baru.sampai >= hariIni()) gerbangPesan('ok', `Lisensi aktif: ${baru.paket} s.d. ${tglIndo(baru.sampai)}.`);
+        else st.pesanGerbang = null;
+      } else if (paksa) {
+        if (baru && cocokAkun(baru, email)) gerbangPesan('info', `Belum ada perpanjangan baru. Lisensi berlaku s.d. ${tglIndo(baru.sampai)}. Setelah transfer, kirim bukti lewat WhatsApp lalu cek lagi.`);
+        else if (j.ok && !baru) gerbangPesan('err', 'Kunci dari server tidak sah. Hubungi penjual Snaptide.');
+        else gerbangPesan('err', j.pesan || `Belum ada lisensi untuk ${email}.`);
+      }
+      render();
+    }
+
+    async function cobaGratis() {
+      const email = st.akun && st.akun.email;
+      if (!email) return masukGoogle();
+      const nama = namaVendor();
+      if (!nama) {
+        gerbangPesan('err', 'Tulis nama studio / vendor Anda dulu.');
+        render();
+        const f = document.getElementById('gateVendor'); if (f) f.focus();
+        return;
+      }
+      saveCfg();
+      st.pesanGerbang = null;
+      st.sibukGerbang = 'Mengaktifkan coba gratis…'; render();
+      const j = await mintaServer('trial', email, nama);
+      st.sibukGerbang = '';
+      const l = j.ok ? await bacaLisensi(j.kunci) : null;
+      if (l && cocokAkun(l, email)) {
+        await simpanLisensi(l.teks);
+        lsSet(LS.cek, { email: normal(email), waktu: Date.now() });
+        gerbangPesan('ok', `Coba gratis aktif s.d. ${tglIndo(l.sampai)}. Selamat memotret!`);
+      } else {
+        gerbangPesan('err', j.pesan || 'Belum bisa coba gratis. Coba lagi sebentar.');
+      }
+      render();
+    }
+
+    /** Pesan WhatsApp ke penjual, sama dengan Bayar.linkWa() di Android. */
+    function linkWa(p, gmail, vendor) {
+      let t = 'Halo, saya mau pakai Snaptide.\n' + (p.harga === 'Rp 0' ? 'Coba gratis 7 hari' : `Paket ${p.nama} (${p.harga})`) + '.\n';
+      t += 'Nama vendor: ' + (String(vendor || '').trim() || '…') + '\n';
+      t += 'Gmail untuk Google Drive: ' + (String(gmail || '').trim() || '…') + '\n';
+      if (p.nama === '1 event') t += 'Tanggal acara: …\n';
+      if (p.harga !== 'Rp 0') t += `Bukti transfer ${BAYAR.bank} saya lampirkan.`;
+      return `https://wa.me/${BAYAR.wa}?text=` + encodeURIComponent(t);
+    }
+
+    function isiPaket() {
+      const gmail = st.akun ? st.akun.email : '';
+      ui.daftarPaket.innerHTML = PAKET.map((p, i) => `
+        <div class="paket">
+          <div class="paket-info">
+            <div class="paket-nama">${esc(p.nama)}</div>
+            <div class="paket-harga">${esc(p.harga)}</div>
+            ${p.ket ? `<div class="paket-ket">${esc(p.ket)}</div>` : ''}
+          </div>
+          ${p.harga === 'Rp 0'
+            ? `<button class="pill u" data-trial>Coba gratis</button>`
+            : `<a class="pill u" target="_blank" rel="noopener" href="${esc(linkWa(p, gmail, namaVendor()))}">Pesan</a>`}
+        </div>`).join('');
+      const tb = ui.daftarPaket.querySelector('[data-trial]');
+      if (tb) tb.addEventListener('click', () => { closeSheets(); cobaGratis(); });
+    }
+
+    /* ================= Konfigurasi (config.json) ================= */
+    async function muatKonfig() {
+      st.konfigGalat = '';
+      try {
+        const r = await fetch(KONFIG_URL + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        st.konfig = { lisensi: String(j.lisensi || '').trim(), iosClientId: String(j.iosClientId || '').trim() };
+        lsSet(LS.konfig, st.konfig);
+      } catch (e) {
+        const lama = lsGet(LS.konfig, null);
+        if (lama) st.konfig = lama;
+        else st.konfigGalat = 'Tidak bisa memuat pengaturan Snaptide. Periksa internet lalu coba lagi.';
+      }
+    }
+
+    /* ================= Login Google (Google Identity Services, token client) ================= */
+    let tokenClient = null;
+    let tokenTunggu = null;
+
+    function muatGis() {
+      if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+      return new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = GIS_URL; s.async = true; s.defer = true;
+        s.onload = () => res(); s.onerror = () => rej(new Error('Login Google tidak bisa dimuat. Periksa internet.'));
+        document.head.appendChild(s);
+      });
+    }
+
+    function siapkanTokenClient() {
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: st.konfig.iosClientId,
+        scope: SCOPE,
+        callback: (r) => { const t = tokenTunggu; tokenTunggu = null; if (!t) return; if (r && r.error) t.rej(new Error(r.error)); else t.res(r); },
+        error_callback: (e) => { const t = tokenTunggu; tokenTunggu = null; if (t) t.rej(new Error((e && e.type) || 'popup_failed')); },
+      });
+      st.gisSiap = true;
+    }
+
+    /** prompt: 'select_account' saat login pertama; '' untuk memperbarui diam-diam. */
+    function mintaToken(prompt, hint, batasMs) {
+      if (!tokenClient) return Promise.reject(new Error('Login Google belum siap'));
+      if (tokenTunggu) { tokenTunggu.rej(new Error('diganti')); tokenTunggu = null; }
+      return new Promise((res, rej) => {
+        let selesai = false;
+        const t = { res: (v) => { if (!selesai) { selesai = true; res(v); } }, rej: (e) => { if (!selesai) { selesai = true; rej(e); } } };
+        tokenTunggu = t;
+        if (batasMs) setTimeout(() => { if (tokenTunggu === t) tokenTunggu = null; t.rej(new Error('waktu habis')); }, batasMs);
+        const o = { prompt };
+        if (hint) o.login_hint = hint;
+        try { tokenClient.requestAccessToken(o); } catch (e) { t.rej(e); }
+      });
+    }
+
+    async function terimaToken(r) {
+      if (!google.accounts.oauth2.hasGrantedAllScopes(r, DRIVE_SCOPE)) {
+        throw new Error('Izin Google Drive belum dicentang. Ketuk Masuk lagi lalu centang izin Google Drive.');
+      }
+      const akses = r.access_token;
+      const resp = await fetch(USERINFO, { headers: { Authorization: 'Bearer ' + akses } });
+      if (!resp.ok) throw new Error('Gmail tidak terbaca (' + resp.status + ')');
+      const u = await resp.json();
+      const email = String(u.email || '').trim().toLowerCase();
+      if (!email) throw new Error('Gmail tidak terbaca');
+      const sampai = Date.now() + Math.max(60, (Number(r.expires_in) || 3600) - 120) * 1000;
+      if (st.akun && normal(st.akun.email) !== normal(email)) lsSet(LS.folder, {}); // ganti akun: folder lama milik Drive lain
+      st.akun = { email };
+      st.token = { akses, sampai, email };
+      st.perluSambung = false;
+      lsSet(LS.akun, st.akun); lsSet(LS.token, st.token);
+      return email;
+    }
+
+    /** Tombol "Masuk dengan Google" (atau "Sambungkan lagi"): selalu dari ketukan, supaya jendela Google tidak diblokir Safari. */
+    async function masukGoogle(ulang) {
+      if (!tokenClient) { gerbangPesan('err', 'Login Google belum siap. Tunggu sebentar lalu coba lagi.'); render(); return; }
+      st.pesanGerbang = null;
+      st.sibukGerbang = 'Menunggu login Google…'; render();
+      try {
+        const r = await mintaToken(ulang && st.akun ? '' : 'select_account', st.akun ? st.akun.email : '');
+        const email = await terimaToken(r);
+        st.sibukGerbang = '';
+        log('Masuk sebagai ' + email);
+        if (st.lisensi && !cocokAkun(st.lisensi, email)) {
+          gerbangPesan('err', `Lisensi tersimpan untuk ${st.lisensi.email}. Masuk dengan Gmail itu, atau cek lisensi untuk ${email}.`);
+        }
+        if (!lisensiOk()) await cekPembayaran(true);
+        jalankanAntrean();
+      } catch (e) {
+        st.sibukGerbang = '';
+        const m = String(e.message || e);
+        if (/popup_closed|access_denied|diganti/.test(m)) gerbangPesan('err', 'Login Google dibatalkan. Ketuk tombol lagi untuk mencoba.');
+        else if (/popup_failed/.test(m)) gerbangPesan('err', 'Jendela login diblokir. Izinkan pop-up untuk situs ini di Pengaturan Safari, lalu coba lagi.');
+        else gerbangPesan('err', m);
+      }
+      render();
+    }
+
+    function lupakanToken() { st.token = null; lsSet(LS.token, null); }
+    function tokenMasihBerlaku() { return !!(st.token && st.akun && st.token.email === st.akun.email && Date.now() < st.token.sampai); }
+
+    class ButuhLogin extends Error { constructor() { super('Sambungan Google berakhir. Ketuk Sambungkan lagi.'); this.butuhLogin = true; } }
+
+    /** Perbarui token tanpa layar (prompt: ''). Gagal (mis. diblokir Safari) → tombol Sambungkan lagi. */
+    let senyapP = null;
+    function tokenSenyap() {
+      if (!senyapP) {
+        senyapP = (async () => {
+          if (!tokenClient || !st.akun) throw new ButuhLogin();
+          try {
+            const r = await mintaToken('', st.akun.email, 20000);
+            const email = await terimaToken(r);
+            if (normal(email) !== normal(st.akun.email)) throw new Error('akun lain');
+          } catch (e) {
+            st.perluSambung = true; render();
+            throw new ButuhLogin();
+          }
+        })().finally(() => { senyapP = null; });
+      }
+      return senyapP;
+    }
+
+    async function tokenAktif() {
+      if (tokenMasihBerlaku()) return st.token.akses;
+      await tokenSenyap();
+      return st.token.akses;
+    }
+
+    function keluar() {
+      const t = st.token && st.token.akses;
+      if (t && window.google && google.accounts && google.accounts.oauth2) { try { google.accounts.oauth2.revoke(t, () => {}); } catch {} }
+      lupakanToken();
+      st.akun = null; lsSet(LS.akun, null); lsSet(LS.folder, {});
+      st.perluSambung = false; st.pesanGerbang = null;
+      log('Keluar dari akun Google');
+      render();
+    }
+
+    /* ================= Google Drive milik vendor ================= */
+    function kutip(s) { return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+    class DriveGalat extends Error { constructor(m, sementara) { super(m); this.sementara = !!sementara; } }
+
+    function alasanGalat(teks) {
+      try { const j = JSON.parse(teks); const e = j.error || {}; return { alasan: ((e.errors || [])[0] || {}).reason || '', pesan: e.message || '' }; }
+      catch { return { alasan: '', pesan: String(teks || '').slice(0, 160) }; }
+    }
+    function galatDrive(kode, teks) {
+      const { alasan, pesan } = alasanGalat(teks);
+      if (kode === 403 && (alasan === 'insufficientPermissions' || /insufficient/i.test(teks))) return new ButuhLogin();
+      if (kode >= 500 || kode === 429 || kode === 408 || (kode === 403 && /rateLimitExceeded|userRateLimitExceeded|backendError/.test(alasan)))
+        return new DriveGalat(`Google Drive sibuk (${kode})`, true);
+      if (kode === 403 && alasan === 'storageQuotaExceeded') return new DriveGalat('Google Drive penuh. Kosongkan Drive atau tambah penyimpanan Google.');
+      return new DriveGalat(`Google Drive menolak (${kode}): ${pesan}`);
+    }
+
+    /** Permintaan ke Drive dengan token; 401 → token diperbarui lalu dicoba sekali lagi. */
+    async function minta(metode, url, opsi = {}, ulang = true) {
+      const akses = await tokenAktif();
+      const headers = Object.assign({ Authorization: 'Bearer ' + akses }, opsi.headers || {});
+      let body = opsi.body;
+      if (opsi.json !== undefined) { headers['Content-Type'] = 'application/json; charset=UTF-8'; body = JSON.stringify(opsi.json); }
+      let r;
+      try { r = await fetch(url, { method: metode, headers, body }); }
+      catch (e) { throw new DriveGalat('Tidak ada internet / sinyal lemah', true); }
+      catatHari(r);
+      if (r.status === 401) {
+        if (ulang) { lupakanToken(); await tokenSenyap(); return minta(metode, url, opsi, false); }
+        throw new ButuhLogin();
+      }
+      const teks = await r.text();
+      if (!r.ok) throw galatDrive(r.status, teks);
+      try { return teks ? JSON.parse(teks) : {}; } catch { return {}; }
+    }
+
+    function cacheFolder() { return lsGet(LS.folder, {}) || {}; }
+    function simpanCacheFolder(c) { lsSet(LS.folder, c); }
+
+    /** Folder "Snaptide" di Drive Saya milik vendor (sama dengan Api.akar() di Android). */
+    async function akar() {
+      const c = cacheFolder(); const k = 'akar|' + normal(st.akun.email);
+      if (c[k]) {
+        try { const j = await minta('GET', `${DRIVE}/files/${encodeURIComponent(c[k])}?fields=id,trashed`); if (!j.trashed) return c[k]; }
+        catch (e) { if (e.butuhLogin || e.sementara) throw e; }
+      }
+      const q = `name='${NAMA_AKAR}' and mimeType='${FOLDER_MIME}' and 'root' in parents and trashed=false`;
+      const ada = await minta('GET', `${DRIVE}/files?q=${encodeURIComponent(q)}&fields=files(id)&pageSize=5`);
+      const id = (ada.files && ada.files[0] && ada.files[0].id)
+        || (await minta('POST', `${DRIVE}/files?fields=id`, { json: { name: NAMA_AKAR, mimeType: FOLDER_MIME } })).id;
+      const c2 = cacheFolder(); c2[k] = id; simpanCacheFolder(c2);
+      return id;
+    }
+
+    /** Folder klien di dalam "Snaptide" (dicari menurut nama, dibuat bila belum ada), dibuka untuk tamu yang punya link. */
+    const folderJalan = {};
+    function folderKlien(nama) {
+      const n = (nama || '').trim().slice(0, 120) || 'LIVE';
+      const k = 'klien|' + normal(st.akun.email) + '|' + n;
+      if (!folderJalan[k]) {
+        folderJalan[k] = (async () => {
+          const c = cacheFolder();
+          if (c[k] && c[k].id) {
+            try {
+              const j = await minta('GET', `${DRIVE}/files/${encodeURIComponent(c[k].id)}?fields=id,trashed`);
+              if (!j.trashed) { if (!c[k].dibuka) await bukaUntukTamu(c[k].id, k); return c[k].id; }
+            } catch (e) { if (e.butuhLogin || e.sementara) throw e; }
+          }
+          const induk = await akar();
+          const q = `name='${kutip(n)}' and mimeType='${FOLDER_MIME}' and '${induk}' in parents and trashed=false`;
+          const ada = await minta('GET', `${DRIVE}/files?q=${encodeURIComponent(q)}&orderBy=createdTime%20desc&fields=files(id)&pageSize=1`);
+          let id = ada.files && ada.files[0] && ada.files[0].id;
+          if (!id) {
+            id = (await minta('POST', `${DRIVE}/files?fields=id`, { json: { name: n, mimeType: FOLDER_MIME, parents: [induk] } })).id;
+            log(`Folder dibuat: Snaptide/${n}`);
+          }
+          const c2 = cacheFolder(); c2[k] = { id, dibuka: false }; simpanCacheFolder(c2);
+          await bukaUntukTamu(id, k);
+          return id;
+        })().finally(() => { delete folderJalan[k]; });
+      }
+      return folderJalan[k];
+    }
+
+    /** Siapa saja yang punya link: lihat (sama dengan Api.linkTamu() di Android). */
+    async function bukaUntukTamu(id, k) {
+      await minta('POST', `${DRIVE}/files/${encodeURIComponent(id)}/permissions?fields=id`, { json: { role: 'reader', type: 'anyone' } });
+      const c = cacheFolder(); if (k && c[k]) { c[k].dibuka = true; simpanCacheFolder(c); }
+    }
+
+    function linkTamu(id) { return `${GALERI}?f=${encodeURIComponent(id)}`; }
+
+    /** Unggah multipart langsung ke Drive vendor (metadata + JPEG dalam satu permintaan). */
+    async function unggahDrive(blob, nama, folderId) {
+      const batas = 'snaptide' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      const meta = { name: nama, parents: [folderId], mimeType: 'image/jpeg', description: 'iphone' };
+      const body = new Blob([
+        `--${batas}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n`,
+        `--${batas}\r\nContent-Type: image/jpeg\r\n\r\n`, blob, `\r\n--${batas}--`,
+      ]);
+      return minta('POST', UPLOAD, { headers: { 'Content-Type': `multipart/related; boundary=${batas}` }, body });
+    }
+
+    /* ================= Tampilan ================= */
+    function keadaan() {
+      if (!st.konfig && !st.konfigGalat) return 'memuat';
+      if (st.konfigGalat) return 'galat-konfig';
+      if (!st.konfig.iosClientId) return 'tanpa-konfig';
+      if (!st.akun) return 'keluar';
+      if (!st.lisensi || !cocokAkun(st.lisensi, st.akun.email)) return st.lisensi ? 'beda-akun' : 'tanpa-lisensi';
+      if (st.lisensi.sampai < hariIni()) return 'habis';
+      if (st.perluSambung || !tokenMasihBerlaku()) return 'sambung';
+      return 'siap';
+    }
+
+    const G_LOGO = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.8-6a24 24 0 0 0 0 21.4l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-10l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
+
+    function gerbangPesan(jenis, teks) {
+      const p = { jenis, teks };
+      st.pesanGerbang = p;
+      // Pesan berhasil / info hilang sendiri; pesan galat tetap sampai tindakan berikutnya.
+      if (jenis !== 'err') setTimeout(() => { if (st.pesanGerbang === p) { st.pesanGerbang = null; render(); } }, 8000);
+    }
+
+    function render() {
+      const k = keadaan();
+      const g = ui.gate;
+      const email = st.akun ? st.akun.email : '';
+      const pesan = st.pesanGerbang ? `<div class="pesan ${st.pesanGerbang.jenis}" role="status">${esc(st.pesanGerbang.teks)}</div>` : '';
+      const sibuk = st.sibukGerbang;
+      const dis = sibuk ? 'disabled' : '';
+      let html = '', cta = 'Pilih Foto & Upload';
+
+      if (k === 'memuat') {
+        html = '<h3>Menyiapkan Snaptide…</h3><p>Sebentar, memuat pengaturan.</p>'; cta = 'Menyiapkan…';
+      } else if (k === 'galat-konfig') {
+        html = `<h3>Belum tersambung</h3><p>${esc(st.konfigGalat)}</p><button class="pill u" data-aksi="ulang">Coba lagi</button>`; cta = 'Coba lagi';
+      } else if (k === 'tanpa-konfig') {
+        html = `<h3>Login iPhone belum disiapkan penjual</h3>
+          <p>Penjual Snaptide belum mengaktifkan login Google untuk iPhone. Untuk sementara pakai aplikasi Android, atau tanyakan ke penjual.</p>
+          <a class="pill d" target="_blank" rel="noopener" href="https://wa.me/${BAYAR.wa}?text=${encodeURIComponent('Halo, saya mau pakai Snaptide.\nDi iPhone: kapan login iPhone siap?')}">Tanya penjual (WhatsApp)</a>`;
+        cta = 'Login iPhone belum siap';
+      } else if (k === 'keluar') {
+        html = `<h3>Masuk dengan Google</h3>
+          <p>Foto masuk ke Google Drive Anda sendiri, di folder <b>Snaptide</b>. Snaptide hanya bisa melihat folder dan foto yang dibuatnya sendiri.</p>
+          ${pesan}<button class="pill u" data-aksi="masuk" ${dis}>${G_LOGO}${esc(sibuk || 'Masuk dengan Google')}</button>`;
+        cta = 'Masuk dengan Google';
+      } else if (k === 'tanpa-lisensi' || k === 'beda-akun' || k === 'habis') {
+        const judul = k === 'habis' ? 'Lisensi sudah habis' : 'Aktifkan lisensi';
+        const ket = k === 'habis'
+          ? `Lisensi ${esc(st.lisensi.paket)} untuk ${esc(email)} berlaku s.d. ${esc(tglIndo(st.lisensi.sampai))}. Pilih paket untuk lanjut upload.`
+          : k === 'beda-akun'
+            ? `Lisensi tersimpan untuk <b>${esc(st.lisensi.email)}</b>, tapi Anda masuk sebagai <b>${esc(email)}</b>.`
+            : `Masuk sebagai <b>${esc(email)}</b>. Belum ada lisensi aktif untuk Gmail ini.`;
+        html = `<h3>${judul}</h3><p>${ket}</p>${pesan}
+          ${k !== 'habis' ? `<div class="field"><label for="gateVendor">Nama studio / vendor</label><input id="gateVendor" type="text" maxlength="60" placeholder="Contoh: Lensa Senja Studio" value="${esc(namaVendor())}" autocomplete="organization"></div>` : ''}
+          ${k !== 'habis' ? `<button class="pill u" data-aksi="trial" ${dis}>${esc(sibuk || 'Coba gratis 7 hari')}</button>` : `<button class="pill u" data-aksi="paket">Lihat paket &amp; cara bayar</button>`}
+          <div class="row">
+            <button class="pill d" data-aksi="cek" ${dis}>Cek pembayaran</button>
+            ${k !== 'habis' ? '<button class="pill d" data-aksi="paket">Lihat paket</button>' : `<button class="pill d" data-aksi="ganti">Ganti akun</button>`}
+          </div>
+          ${k === 'beda-akun' ? `<button class="pill d" data-aksi="ganti">Masuk dengan ${esc(st.lisensi.email)}</button>` : ''}`;
+        cta = k === 'habis' ? 'Perpanjang lisensi' : 'Aktifkan lisensi';
+      } else if (k === 'sambung') {
+        html = `<h3>Sambungkan Google lagi</h3><p>Sambungan ke Google Drive ${esc(email)} sudah berakhir (berlaku sekitar 1 jam). Ketuk sekali untuk melanjutkan.</p>
+          ${pesan}<button class="pill u" data-aksi="sambung" ${dis}>${G_LOGO}${esc(sibuk || 'Sambungkan lagi')}</button>`;
+        cta = 'Sambungkan Google lagi';
+      } else {
+        const sisa = sisaHari(st.lisensi.sampai);
+        if (st.pesanGerbang && st.pesanGerbang.jenis === 'ok') html = pesan;
+        else if (sisa <= 2) html = `<div class="pesan info">Lisensi ${esc(st.lisensi.paket)} berakhir ${sisa === 0 ? 'hari ini' : esc(tglIndo(st.lisensi.sampai))}. <button class="link-btn" data-aksi="paket">Perpanjang</button></div>`;
+        if (busy) cta = 'Mengupload...';
+      }
+
+      if (g.dataset.html !== html) {   // jangan ganti isi bila sama: fokus & ketikan tetap aman
+        const f = document.activeElement && document.activeElement.id === 'gateVendor';
+        g.innerHTML = html; g.dataset.html = html;
+        if (f) { const v = document.getElementById('gateVendor'); if (v) { v.focus(); const n = v.value.length; v.setSelectionRange(n, n); } }
+      }
+      g.hidden = !html;
+      if (k !== 'siap' || !busy) ui.btnPickText.textContent = cta;
+      ui.btnPick.disabled = k === 'memuat' || k === 'tanpa-konfig' || (k === 'siap' && busy);
+      ui.reauthNotice.classList.toggle('show', k === 'sambung' && antrean.some((a) => a.status === 'tunggu'));
+
+      // Baris akun & Drive
+      ui.akunMini.innerHTML = email ? `<strong>${esc(email)}</strong>` : 'Mode <strong>iPhone Upload</strong>';
+      const siapDrive = k === 'siap';
+      ui.conn2.classList.toggle('active', siapDrive);
+      ui.drvSub.textContent = !email ? 'Masuk dengan Google dulu'
+        : k === 'siap' ? `Siap upload • Snaptide/${namaKlien() || '…'}`
+        : k === 'sambung' ? 'Sambungan Google perlu diperbarui'
+        : 'Menunggu lisensi aktif';
+
+      // Pengaturan: akun & lisensi
+      ui.akunBox.innerHTML = email ? `Masuk sebagai <b>${esc(email)}</b><div class="kecil">Foto masuk ke Google Drive akun ini, folder Snaptide.</div>` : 'Belum masuk.';
+      ui.btnAkun.textContent = email ? 'Keluar' : 'Masuk dengan Google';
+      ui.btnAkun.disabled = !st.gisSiap && !email;
+      const l = st.lisensi;
+      ui.lisensiBox.innerHTML = !l ? 'Belum ada lisensi.'
+        : `<b>${esc(l.paket || 'Lisensi')}</b> s.d. <b>${esc(tglIndo(l.sampai))}</b>${l.sampai < hariIni() ? ' (sudah habis)' : ''}<div class="kecil">${esc(l.nama)} · ${esc(l.email)}${email && !cocokAkun(l, email) ? ' · beda dengan akun yang masuk' : ''}</div>`;
+      isiPaket();
+    }
+
+    ui.gate.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-aksi]'); if (!b) return;
+      aksiGerbang(b.dataset.aksi);
+    });
+    ui.gate.addEventListener('input', (e) => { if (e.target.id === 'gateVendor') { ui.namaVendor.value = e.target.value; } });
+
+    function aksiGerbang(a) {
+      if (a === 'ulang') return mulai();
+      if (a === 'masuk') return masukGoogle(false);
+      if (a === 'sambung') return masukGoogle(true);
+      if (a === 'ganti') { lupakanToken(); st.akun = null; lsSet(LS.akun, null); render(); return masukGoogle(false); }
+      if (a === 'trial') return cobaGratis();
+      if (a === 'cek') return cekPembayaran(true);
+      if (a === 'paket') { saveCfg(); isiPaket(); return openSheet(ui.sheetPaket); }
+    }
+
+    function refreshStatus() {
+      const hi = Number(ui.targetMaxKB.value) || 1000;
+      const lo = Math.max(100, hi - 200);
+      ui.statTarget.textContent = `${lo}–${hi}`;
+      ui.devSub.textContent = `Otomatis ubah ke JPEG • ${lo}–${hi} KB`;
+      const cname = namaKlien();
+      ui.clientNameDisplay.textContent = cname || 'Ketuk untuk isi nama klien';
+      ui.clientNameDisplay.classList.toggle('kosong', !cname);
+      ui.qrClientTitle.textContent = cname || 'Acara';
+      render();
+    }
+
+    function openSheet(s) { ui.backdrop.classList.add('open'); s.classList.add('open'); }
+    function closeSheets() {
+      ui.backdrop.classList.remove('open');
+      [ui.sheetGallery, ui.sheetSettings, ui.sheetQr, ui.sheetPaket].forEach((s) => s.classList.remove('open'));
+    }
+
+    ui.btnGallery.addEventListener('click', () => openSheet(ui.sheetGallery));
+    ui.btnSettings.addEventListener('click', () => openSheet(ui.sheetSettings));
+    ui.backdrop.addEventListener('click', () => { saveCfg(); closeSheets(); });
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSheets));
+    ui.btnSaveClose.addEventListener('click', () => { saveCfg(); closeSheets(); });
+    ui.btnAkun.addEventListener('click', () => { if (st.akun) keluar(); else { closeSheets(); masukGoogle(false); } });
+    ui.btnCekBayar.addEventListener('click', () => { saveCfg(); closeSheets(); cekPembayaran(true); });
+    ui.btnCekBayar2.addEventListener('click', () => { closeSheets(); cekPembayaran(true); });
+    ui.btnPaketDariSetelan.addEventListener('click', () => { saveCfg(); closeSheets(); isiPaket(); openSheet(ui.sheetPaket); });
+
+    function log(msg) {
+      const t = new Date().toLocaleTimeString('id-ID', { hour12: false });
+      const d = document.createElement('div');
+      d.textContent = `[${t}] ${msg}`;
+      ui.logBox.prepend(d);
+    }
+
+    function fmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.round(b / 1024) + ' KB'; }
+    function clearEmpty() { const empty = ui.gallery.querySelector('.empty'); if (empty) empty.remove(); }
+
+    function addCard(file) {
+      clearEmpty();
+      const card = document.createElement('div');
+      card.className = 'pcard';
+      const url = URL.createObjectURL(file);
+      card.innerHTML = `
+        <img src="${url}" alt="" />
+        <div class="pcard-meta">
+          <div class="pcard-name"></div>
+          <div class="pcard-size">${fmtSize(file.size)}</div>
+          <span class="badge wait">Menunggu...</span>
+        </div>
+      `;
+      card.querySelector('.pcard-name').textContent = file.name;
+      ui.gallery.prepend(card);
+      return card;
+    }
+
+    function updateCard(card, sizeText, cls, label) {
+      card.querySelector('.pcard-size').textContent = sizeText;
+      const b = card.querySelector('.badge');
+      b.className = 'badge ' + cls;
+      b.textContent = label;
+    }
+
+    /* ================= Kompres (tidak diubah) ================= */
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Format foto tidak didukung browser')); };
+        img.src = url;
+      });
+    }
+
+    function canvasToBlob(canvas, quality) {
+      return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+    }
+
+    async function compressImage(file) {
+      const img = await loadImage(file);
+      const maxW = Number(ui.maxWidth.value) || 2560;
+      const maxKB = Number(ui.targetMaxKB.value) || 1000;
+      const minKB = Math.max(100, maxKB - 200);
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+
+      if (w > maxW) {
+        h = Math.round((h * maxW) / w);
+        w = maxW;
+      }
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      let bestBlob = null;
+      let bestQ = 0.9;
+
+      for (let round = 0; round < 4; round++) {
+        canvas.width = w;
+        canvas.height = h;
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let lo = 0.55;
+        let hi = 0.95;
+        bestBlob = await canvasToBlob(canvas, 0.90);
+        bestQ = 0.90;
+
+        if (bestBlob && bestBlob.size / 1024 <= maxKB && bestBlob.size / 1024 >= minKB) {
+          return { blob: bestBlob, q: bestQ };
+        }
+
+        if (bestBlob && bestBlob.size / 1024 < minKB) {
+          bestBlob = await canvasToBlob(canvas, 0.95);
+          return { blob: bestBlob, q: 0.95 };
+        }
+
+        for (let i = 0; i < 6; i++) {
+          const mid = (lo + hi) / 2;
+          const b = await canvasToBlob(canvas, mid);
+          if (!b) continue;
+          const kb = b.size / 1024;
+          bestBlob = b;
+          bestQ = mid;
+          if (kb > maxKB) {
+            hi = mid;
+          } else if (kb < minKB) {
+            lo = mid;
+          } else {
+            return { blob: b, q: mid };
+          }
+        }
+
+        if (bestBlob && bestBlob.size / 1024 <= maxKB) {
+          return { blob: bestBlob, q: bestQ };
+        }
+
+        w = Math.round(w * 0.85);
+        h = Math.round(h * 0.85);
+      }
+
+      return { blob: bestBlob, q: bestQ };
+    }
+
+    /* ================= Antrean upload ================= */
+    const antrean = [];   // {file, card, klien, status: 'tunggu'|'kirim'|'ok'|'gagal', hasil}
+    let doneCount = 0;
+    let busy = false;
+
+    function namaFile(file) {
+      const dasar = String(file.name || '').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '').trim();
+      return (dasar && dasar.toLowerCase() !== 'image' ? dasar : `iphone-${Date.now()}`) + '.jpg';
+    }
+
+    function hitungAntrean() {
+      ui.statQueue.textContent = String(antrean.filter((a) => a.status === 'tunggu' || a.status === 'kirim').length);
+      ui.btnRetry.hidden = !antrean.some((a) => a.status === 'gagal');
+    }
+
+    function handleFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      if (!lisensiOk()) { log('Upload diblokir: lisensi belum aktif.'); render(); return; }
+      const klien = namaKlien();
+      if (!klien) { mintaNamaKlien(); return; }
+      Array.from(fileList).forEach((file) => antrean.push({ file, card: addCard(file), klien, status: 'tunggu' }));
+      ui.fileInput.value = '';
+      ui.camInput.value = '';
+      hitungAntrean();
+      jalankanAntrean();
+    }
+
+    async function jalankanAntrean() {
+      if (busy) return;
+      if (!antrean.some((a) => a.status === 'tunggu')) return;
+      busy = true;
+      render();
+      ui.btnPickText.textContent = 'Mengupload...';
+      let berhentiLogin = false;
+
+      for (;;) {
+        const item = antrean.find((a) => a.status === 'tunggu');
+        if (!item) break;
+        if (!lisensiOk()) { log('Upload berhenti: lisensi tidak aktif.'); break; }
+        const sisa = antrean.filter((a) => a.status === 'tunggu').length;
+        ui.camTitle.textContent = `Mengirim ${sisa} foto`;
+        ui.camSub.textContent = item.file.name;
+        item.status = 'kirim';
+        hitungAntrean();
+
+        try {
+          if (!item.hasil) {
+            updateCard(item.card, fmtSize(item.file.size), 'wait', 'Mengolah...');
+            const { blob, q } = await compressImage(item.file);
+            if (!blob) throw new Error('Gagal mengompres gambar');
+            item.hasil = { blob, sizeText: `${fmtSize(item.file.size)} → ${fmtSize(blob.size)} • Q${q.toFixed(2)}` };
+          }
+          updateCard(item.card, item.hasil.sizeText, 'wait', 'Mengirim...');
+          const folderId = await folderKlien(item.klien);
+          let coba = 0;
+          for (;;) {
+            try { await unggahDrive(item.hasil.blob, namaFile(item.file), folderId); break; }
+            catch (e) {
+              if (!e.sementara || ++coba >= 3) throw e;
+              await new Promise((r) => setTimeout(r, 1500 * coba));
+            }
+          }
+          item.status = 'ok';
+          doneCount += 1;
+          ui.statDone.textContent = String(doneCount);
+          updateCard(item.card, item.hasil.sizeText, 'ok', 'Terkirim');
+          log(`Terkirim: ${item.file.name} → Snaptide/${item.klien} (${item.hasil.sizeText})`);
+        } catch (err) {
+          if (err.butuhLogin) {
+            item.status = 'tunggu';
+            updateCard(item.card, item.hasil ? item.hasil.sizeText : fmtSize(item.file.size), 'wait', 'Menunggu login');
+            log('Upload dijeda: sambungan Google perlu diperbarui.');
+            berhentiLogin = true;
+            break;
+          }
+          item.status = 'gagal';
+          updateCard(item.card, item.hasil ? item.hasil.sizeText : fmtSize(item.file.size), 'err', 'Gagal');
+          log(`Gagal ${item.file.name}: ${err.message}`);
+        }
+        hitungAntrean();
+      }
+
+      busy = false;
+      hitungAntrean();
+      ui.camTitle.textContent = berhentiLogin ? 'Dijeda' : 'Selesai';
+      ui.camSub.textContent = berhentiLogin ? 'Sambungkan Google lagi untuk melanjutkan' : 'Ketuk tombol di bawah untuk kirim lagi';
+      render();
+    }
+
+    ui.btnRetry.addEventListener('click', () => {
+      antrean.forEach((a) => { if (a.status === 'gagal') { a.status = 'tunggu'; updateCard(a.card, a.hasil ? a.hasil.sizeText : fmtSize(a.file.size), 'wait', 'Menunggu...'); } });
+      hitungAntrean();
+      jalankanAntrean();
+    });
+
+    function mintaNamaKlien() {
+      openSheet(ui.sheetSettings);
+      log('Isi nama klien / acara dulu (jadi nama folder di Drive).');
+      setTimeout(() => ui.clientName.focus(), 220);
+    }
+
+    /** Tombol utama: menjalankan langkah berikutnya sesuai keadaan. */
+    function aksiUtama(input) {
+      const k = keadaan();
+      if (k === 'galat-konfig') return mulai();
+      if (k === 'keluar') return masukGoogle(false);
+      if (k === 'sambung') return masukGoogle(true);
+      if (k === 'tanpa-lisensi' || k === 'beda-akun') { ui.gate.scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = document.getElementById('gateVendor'); if (f && !f.value) f.focus(); return; }
+      if (k === 'habis') { isiPaket(); return openSheet(ui.sheetPaket); }
+      if (k !== 'siap') return;
+      if (!namaKlien()) return mintaNamaKlien();
+      input.click();
+    }
+    ui.btnPick.addEventListener('click', () => aksiUtama(ui.fileInput));
+    ui.btnCameraQuick.addEventListener('click', () => aksiUtama(ui.camInput));
+    ui.fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+    ui.camInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+    /* ================= QR galeri tamu ================= */
+    let qrUrl = '';
+    let qrKlien = '';
+    let qrPermintaan = 0;
+
+    function getGalleryUrl() { return qrUrl; }
+    function aturTombolQr(siap) { [ui.btnSaveQrCard, ui.btnCopyQrLink, ui.btnOpenGallery].forEach((b) => { b.disabled = !siap; }); }
+
+    async function openQrSheet() {
+      const k = keadaan();
+      if (k !== 'siap') { aksiUtama(ui.fileInput); return; }
+      if (!namaKlien()) return mintaNamaKlien();
+      const nomor = ++qrPermintaan;
+      qrUrl = '';
+      qrKlien = namaKlien();
+      aturTombolQr(false);
+      ui.qrClientTitle.textContent = qrKlien;
+      ui.qrImg.removeAttribute('src');
+      ui.qrUrlText.textContent = 'Menyiapkan folder klien...';
+      openSheet(ui.sheetQr);
+      try {
+        const id = await folderKlien(qrKlien);
+        const kunciCache = 'klien|' + normal(st.akun.email) + '|' + qrKlien;
+        await bukaUntukTamu(id, kunciCache);
+        if (nomor !== qrPermintaan) return;
+        qrUrl = linkTamu(id);
+        ui.qrUrlText.textContent = qrUrl;
+        ui.qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(qrUrl)}`;
+        aturTombolQr(true);
+      } catch (err) {
+        if (nomor !== qrPermintaan) return;
+        ui.qrUrlText.textContent = `QR belum bisa dibuat: ${err.message}`;
+        render();
+      }
+    }
+
+    ui.btnQr.addEventListener('click', openQrSheet);
+    ui.clientBar.addEventListener('click', () => {
+      openSheet(ui.sheetSettings);
+      setTimeout(() => ui.clientName.focus(), 220);
+    });
+    ui.clientBar.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ui.clientBar.click(); } });
+
+    ui.btnCopyQrLink.addEventListener('click', async () => {
+      const url = getGalleryUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        ui.btnCopyQrLink.textContent = 'Tersalin!';
+        setTimeout(() => { ui.btnCopyQrLink.textContent = 'Salin Link'; }, 1600);
+      } catch {
+        prompt('Salin link galeri ini:', url);
+      }
+    });
+
+    ui.btnOpenGallery.addEventListener('click', () => { window.open(getGalleryUrl(), '_blank', 'noopener'); });
+
+    ui.btnSaveQrCard.addEventListener('click', async () => {
+      const url = getGalleryUrl();
+      const cname = qrKlien;
+      const origText = ui.btnSaveQrCard.textContent;
+      ui.btnSaveQrCard.textContent = 'Membuat kartu...';
+      try {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=16&data=${encodeURIComponent(url)}`;
+        const resp = await fetch(qrSrc);
+        const blob = await resp.blob();
+        const imgUrl = URL.createObjectURL(blob);
+        const qrEl = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = imgUrl;
+        });
+
+        const c = document.createElement('canvas');
+        c.width = 900;
+        c.height = 1120;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, 520);
+        grad.addColorStop(0, '#E3ECC8');
+        grad.addColorStop(1, '#FBF7EF');
+        ctx.fillStyle = '#FBF7EF';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, c.width, 520);
+        ctx.fillStyle = '#C9DB9C';
+        ctx.beginPath();
+        ctx.moveTo(0, 1060); ctx.bezierCurveTo(200, 1010, 380, 1100, 600, 1050); ctx.bezierCurveTo(740, 1020, 820, 1040, 900, 1055);
+        ctx.lineTo(900, 1120); ctx.lineTo(0, 1120); ctx.closePath(); ctx.fill();
+
+        const huruf = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = '#52702C';
+        ctx.font = `800 28px ${huruf}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('SNAPTIDE', 450, 120);
+
+        ctx.fillStyle = '#16130E';
+        let ukuran = 56;
+        ctx.font = `800 ${ukuran}px ${huruf}`;
+        while (ctx.measureText(cname).width > 800 && ukuran > 28) { ukuran -= 2; ctx.font = `800 ${ukuran}px ${huruf}`; }
+        ctx.fillText(cname, 450, 195);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(150, 250, 600, 600, 40);
+        ctx.fill();
+        ctx.drawImage(qrEl, 180, 280, 540, 540);
+        URL.revokeObjectURL(imgUrl);
+
+        ctx.fillStyle = '#16130E';
+        ctx.font = `700 30px ${huruf}`;
+        ctx.fillText('Pindai untuk melihat foto acara', 450, 930);
+
+        ctx.fillStyle = '#6B645A';
+        ctx.font = `500 20px ${huruf}`;
+        ctx.fillText('Langsung dari kamera fotografer', 450, 980);
+
+        const outBlob = await new Promise((res) => c.toBlob(res, 'image/png'));
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(outBlob);
+        a.download = `QR-${cname.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'snaptide'}.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        ui.btnSaveQrCard.textContent = 'Kartu tersimpan!';
+        setTimeout(() => { ui.btnSaveQrCard.textContent = origText; }, 1800);
+      } catch {
+        ui.btnSaveQrCard.textContent = origText;
+        alert('Gagal membuat gambar kartu. Gunakan tombol Salin Link atau screenshot QR.');
+      }
+    });
+
+    /* ================= Mulai ================= */
+    async function mulai() {
+      st.konfig = null; st.konfigGalat = '';
+      render();
+      if (st.lisensiTeks) st.lisensi = await bacaLisensi(st.lisensiTeks);
+      await muatKonfig();
+      render();
+      if (!st.konfig || !st.konfig.iosClientId) return;   // belum disiapkan penjual: berhenti di sini
+      try {
+        await muatGis();
+        siapkanTokenClient();
+      } catch (e) {
+        gerbangPesan('err', e.message);
+      }
+      render();
+      if (st.akun) {
+        cekPembayaran(!lisensiOk() && !st.lisensi);
+        if (!tokenMasihBerlaku() && st.gisSiap) tokenSenyap().then(render, render);
+      }
+    }
+
+    // Cek lisensi ulang tiap 6 jam (server lisensi yang sama dengan Android).
+    setInterval(() => { if (st.akun && st.konfig && st.konfig.lisensi) cekPembayaran(false); }, 30 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (st.akun && st.konfig && st.konfig.lisensi) cekPembayaran(false);
+      render();
+    });
+
+    loadCfg();
+    mulai();
+  </script>
+</body>
+</html>

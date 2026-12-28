@@ -3,136 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tidekit · Alat kerja untuk vendor foto</title>
+<title>Tidekit · Snaptide dan Tidesafe untuk vendor foto</title>
 <meta name="claude:search" content="Tidekit membuat dua aplikasi untuk vendor foto di Indonesia. Snaptide mengirim foto dari kamera ke Google Drive dan galeri tamu lewat QR saat acara. Tidesafe menyalin kartu memori ke HDD dan Google Drive dari Mac atau Windows. Halaman ini memuat harga, unduhan, dan cara bayar.">
 <meta name="description" content="Tidekit: Snaptide untuk foto live di acara, Tidesafe untuk backup kartu memori ke HDD dan Google Drive.">
 <meta name="theme-color" content="#FBF7EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Tidekit · Alat kerja untuk vendor foto">
+<meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Tidekit · Snaptide dan Tidesafe untuk vendor foto">
 <meta property="og:description" content="Tidekit: Snaptide untuk foto live di acara, Tidesafe untuk backup kartu memori ke HDD dan Google Drive.">
 <link rel="icon" href="tidekit.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/font.css">
+<link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="tidekit.css">
+<script src="menu.js" defer></script>
 </head>
 <body>
-<div class="top"><div class="w">
-  <a class="logo" href="./"><img src="tidekit.svg" alt="">Tidekit</a>
-  <nav aria-label="Navigasi utama"><a href="#produk">Produk</a><a href="#harga">Harga</a><a href="#unduh">Unduh</a><a href="panduan/">Panduan</a><a class="btn u" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Tidekit.">Tanya lewat WhatsApp</a></nav>
-</div></div>
-<header class="hero"><div class="w">
-  <div>
-    <div class="pil"><b></b>Snaptide &amp; Tidesafe</div>
-    <h1>Alat kerja untuk <span class="emas">vendor foto</span>.</h1>
-    <p class="lead">Dua aplikasi dari satu tim: foto langsung tampil di HP tamu saat acara, dan kartu memori tersalin aman sesudahnya.</p>
-    <div class="cta"><a class="btn u" href="#harga">Lihat harga</a><a class="btn d" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Unduh aplikasi</a></div>
-    <ul class="cek"><li>Snaptide gratis 7 hari</li><li>Foto tersimpan di Drive Anda</li><li>Tidesafe untuk Mac &amp; Windows</li></ul>
-  </div>
-  <div class="mock" aria-hidden="true">
-  <div class="chip c2"><img src="logo.svg" alt=""><div><b>Pindai QR</b><span>Galeri terbuka di HP tamu</span></div></div>
-  <div class="app">
-    <div class="bar"><img src="logo.svg" alt=""><b>Snaptide</b><span class="live">LIVE</span></div>
-    <div class="isi">
-      <div class="eb">Foto live · acara hari ini</div>
-      <div class="judul">Resepsi Andi &amp; Nurul</div>
-      <div class="ket">Folder acara di Google Drive Anda</div>
-      <div class="prog">Terkirim ke Drive <span>142 dari 145 foto</span></div>
-      <div class="track"><i style="width:94%"></i></div>
-      <ul class="berkas"><li><i class="th" style="background:linear-gradient(160deg,#EAD2B4,#C79A6E)"></i><div><span class="nm">DSC_0418.JPG</span><span class="sm">0,9 MB · baru saja</span></div><span class="st y">Terkirim</span></li><li><i class="th" style="background:linear-gradient(160deg,#D9E6DF,#98B9A8)"></i><div><span class="nm">DSC_0417.JPG</span><span class="sm">0,8 MB · 1 menit lalu</span></div><span class="st y">Terkirim</span></li><li><i class="th" style="background:linear-gradient(160deg,#F1E4CF,#D6B88E)"></i><div><span class="nm">DSC_0416.JPG</span><span class="sm">1,0 MB · 1 menit lalu</span></div><span class="st y">Terkirim</span></li><li><i class="th" style="background:linear-gradient(160deg,#D7DFE6,#93A6B8)"></i><div><span class="nm">DSC_0415.JPG</span><span class="sm">menunggu sinyal</span></div><span class="st q">Mengantre</span></li></ul>
-    </div>
-    <div class="kaki"><span class="on">Live</span><span>QR galeri</span><span>Mode layar</span></div>
-  </div>
-  <div class="chip c1"><img src="tidesafe.svg" alt=""><div><b>Tidesafe</b><span>Kartu tersalin ke HDD &amp; Drive</span></div></div>
-  <p class="contoh">Contoh tampilan</p>
-</div>
-
-</div></header>
+<header class="kepala-situs"><nav data-ts-menu aria-label="Navigasi utama"><a rel="home" href="./"><img src="tidekit.svg" alt="" width="32" height="32">Tidekit</a><a href="snaptide/">Snaptide</a><a href="tidesafe/">Tidesafe</a><a href="#harga">Harga</a><a href="#unduh">Unduh</a><a href="panduan/">Panduan</a><a data-ts-keep href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Tidekit.">WhatsApp</a></nav></header>
 <main>
-<section id="produk" class="alt"><div class="w">
-  <div class="tengah"><span class="kp">Produk</span><h2>Satu untuk saat acara, <span class="emas">satu untuk sesudahnya</span></h2>
-  <p class="sub">Pakai salah satu, atau keduanya.</p></div>
-  <div class="grid2">
-    <div class="pr">
-      <div class="kepala"><img src="logo.svg" alt=""><div><div class="eb">Saat acara · Android &amp; iPhone</div><h3>Snaptide</h3></div></div>
-      <p>Jepret di kamera, foto langsung masuk Google Drive Anda dan tampil di galeri tamu lewat QR.</p>
-      <ul class="daftar"><li>Colok kamera ke HP Android dengan satu kabel</li><li>Tamu tanpa install aplikasi</li><li>Aman saat sinyal putus</li></ul>
-      <div class="harga">Mulai Rp 50rb <small>per acara · coba gratis 7 hari</small></div>
-      <div class="aksi"><a class="btn u" href="snaptide/">Lihat Snaptide</a><a class="btn d" href="Snaptide.apk" download>Unduh APK</a></div>
+<section class="buka" aria-labelledby="judul-utama">
+  <h1 class="title ts-title" id="judul-utama">Jepret di kamera, <br>tampil di HP tamu.</h1>
+  <p class="context">Tidekit membuat dua aplikasi untuk vendor foto. <b>Snaptide</b> mengirim foto ke Google Drive Anda dan galeri tamu saat acara. <b>Tidesafe</b> menyalin kartu memori ke HDD dan Drive sesudahnya.</p>
+  <div class="work"><svg class="jalur" viewBox="0 0 300 124" role="img" aria-label="Foto berjalan dari kamera ke Google Drive Anda, lalu ke HP tamu">
+  <path id="rute-foto" class="garis" d="M50 76 Q72 62 94 76 T138 76 T182 76 T226 76 T270 76 L298 76"/>
+  <g class="ikon"><g transform="translate(4 52) scale(2)"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></g>
+  <rect x="148" y="58" width="42" height="38" fill="var(--paper)"/>
+  <g class="ikon"><g transform="translate(146 54) scale(1.9)"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z"/></g></g>
+  <text x="28" y="116" text-anchor="middle">Kamera</text>
+  <text x="169" y="116" text-anchor="middle">Google Drive Anda</text>
+  <text x="298" y="116" text-anchor="end">HP tamu</text>
+  <rect class="paket-foto" x="-9" y="-7" width="18" height="14" rx="3" opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" begin="0.6s" dur="1.8s" fill="freeze"/>
+    <animateMotion begin="0.6s" dur="1.8s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"><mpath href="#rute-foto"/></animateMotion>
+  </rect>
+</svg></div>
+  <div class="other"><div class="hp" aria-hidden="true"><div class="layar">
+      <div class="atas"><span>Galeri tamu</span><span>lewat QR</span></div>
+      <div class="nama">Resepsi Andi &amp; Nurul</div>
+      <div class="sub">Foto terbaru di atas</div>
+      <div class="galeri"><i style="--t:linear-gradient(160deg,#EAD2B4,#C79A6E)" class="baru"></i><i style="--t:linear-gradient(160deg,#D9E6DF,#98B9A8)"></i><i style="--t:linear-gradient(160deg,#F1E4CF,#D6B88E)"></i><i style="--t:linear-gradient(160deg,#D7DFE6,#93A6B8)"></i><i style="--t:linear-gradient(160deg,#E8D9D2,#B98F7E)"></i><i style="--t:linear-gradient(160deg,#E2E6D2,#A9B48A)"></i><i style="--t:linear-gradient(160deg,#F0E2C4,#CFAE77)"></i><i style="--t:linear-gradient(160deg,#DCD8E6,#9E97B8)"></i><i style="--t:linear-gradient(160deg,#E5DCCB,#B5A27F)"></i></div>
+      <span class="simpan">Simpan ke HP</span>
+    </div></div></div>
+  <div class="action">
+    <a class="ts-button" href="#unduh">Coba Snaptide gratis</a>
+    <span class="batas">7 hari, semua fitur, tanpa kartu kredit. Atau <a class="tautan" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Tidekit.">tanya lewat WhatsApp</a>.</span>
+  </div>
+  <p class="note contoh">Contoh tampilan galeri tamu</p>
+</section>
+
+<section id="produk" class="duo" aria-label="Dua produk">
+  <div>
+    <h2 class="nama-produk"><img src="logo.svg" alt="">Snaptide</h2>
+    <p class="waktu">Saat acara · Android &amp; iPhone</p>
+    <p class="isi">Jepret di kamera, foto langsung masuk Google Drive Anda dan tampil di galeri tamu lewat QR. Tamu tanpa install aplikasi.</p>
+    <p class="mulai">Mulai Rp 50rb <small>per acara · coba gratis 7 hari</small></p>
+    <div class="aksi"><a class="ts-button gelap" href="snaptide/">Lihat Snaptide</a><a class="tautan" href="Snaptide.apk" download>Unduh APK</a></div>
+  </div>
+  <div>
+    <h2 class="nama-produk"><img src="tidesafe.svg" alt="">Tidesafe</h2>
+    <p class="waktu">Sesudah acara · Mac &amp; Windows</p>
+    <p class="isi">Backup kartu memori kamera ke HDD dan Google Drive dari laptop. Klien ceklis foto pilihannya, vendor dapat folder RAW terseleksi otomatis.</p>
+    <p class="mulai">Rp 150rb <small>per bulan</small></p>
+    <div class="aksi"><a class="ts-button" href="tidesafe/">Lihat Tidesafe</a><a class="tautan" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0AMinta%20aplikasi%20Tidesafe.">Minta aplikasi</a></div>
+  </div>
+</section>
+
+<section id="cara" class="seksi"><div class="w">
+  <h2 class="judul">Snaptide siap dalam empat langkah</h2>
+  <p class="pengantar">Tidak perlu laptop, tidak perlu server. Cukup HP Android, kabel USB, dan akun Google Anda.</p>
+  <ol class="rute">
+    <li><h3>Colok kamera</h3><p>Sambungkan kamera ke HP Android dengan kabel USB.</p></li>
+    <li><h3>Mulai Live</h3><p>Foto otomatis diperkecil dan dikirim ke folder acara di Google Drive Anda.</p></li>
+    <li><h3>Tamu pindai QR</h3><p>Galeri terbuka di HP tamu dan foto bisa disimpan ke galeri HP.</p></li>
+    <li><h3>Seleksi</h3><p>Foto gelap atau salah bisa dihapus dari HP sebelum dilihat tamu.</p></li>
+  </ol>
+  <p class="kamera">Bisa dengan kamera <b>Sony, Canon, Nikon, dan Fujifilm</b> yang tersambung lewat USB.</p>
+</div></section>
+
+<section id="sinyal" class="seksi krem2"><div class="w uji-sinyal" data-sinyal>
+  <div>
+    <h2 class="judul">Sinyal putus? Foto tetap aman di HP.</h2>
+    <p class="pengantar">Foto mengantre di HP dan terkirim sendiri begitu internet kembali. Coba tombol di bawah.</p>
+    <div class="saklar-sinyal" role="group" aria-label="Coba keadaan sinyal"><button type="button" data-mode="ada" aria-pressed="true">Sinyal ada</button><button type="button" data-mode="putus" aria-pressed="false">Sinyal putus</button></div>
+  </div>
+  <div class="antrean">
+    <div class="kepala"><b>Resepsi Andi &amp; Nurul</b><span>Folder acara di Google Drive Anda</span></div>
+    <ul data-antrean><li data-waktu="0,9 MB · baru saja"><i style="--t:linear-gradient(160deg,#EAD2B4,#C79A6E)"></i><div><span class="nm">DSC_0418.JPG</span><span class="sm">0,9 MB · baru saja</span></div><span class="st">Terkirim</span></li><li data-waktu="0,8 MB · 1 menit lalu"><i style="--t:linear-gradient(160deg,#D9E6DF,#98B9A8)"></i><div><span class="nm">DSC_0417.JPG</span><span class="sm">0,8 MB · 1 menit lalu</span></div><span class="st">Terkirim</span></li><li data-waktu="1,0 MB · 1 menit lalu"><i style="--t:linear-gradient(160deg,#F1E4CF,#D6B88E)"></i><div><span class="nm">DSC_0416.JPG</span><span class="sm">1,0 MB · 1 menit lalu</span></div><span class="st">Terkirim</span></li><li data-waktu="0,9 MB · 2 menit lalu"><i style="--t:linear-gradient(160deg,#D7DFE6,#93A6B8)"></i><div><span class="nm">DSC_0415.JPG</span><span class="sm">0,9 MB · 2 menit lalu</span></div><span class="st">Terkirim</span></li></ul>
+    <p class="catatan-sim"><span data-info aria-live="polite">Sinyal kembali: semua foto terkirim ke Drive.</span> Contoh simulasi, bukan data asli.</p>
+  </div>
+</div></section>
+
+<section class="seksi"><div class="w ukuran">
+  <p class="angka">700 KB<span> – </span><br class="hp-saja">1 MB</p>
+  <div><h2 class="judul" style="font-size:clamp(1.5rem,2.4vw,2.2rem)">Ukuran setiap foto yang dikirim</h2><p style="margin-top:12px">Cepat dibuka tamu, tetap tajam.</p></div>
+</div></section>
+
+<section id="tidesafe" class="seksi krem2"><div class="w">
+  <div class="salinan">
+    <div>
+      <h2 class="judul">Dua salinan sebelum kartu diformat</h2>
+      <p class="pengantar">Sesudah acara, Tidesafe menyalin isi kartu memori ke HDD Anda, lalu salinan kedua ke Google Drive Anda. Tunggu backup ke HDD selesai dan terverifikasi, lalu keluarkan kartu. Upload ke Google Drive jalan di belakang.</p>
+      <div class="aksi" style="margin-top:24px"><a class="ts-button gelap" href="tidesafe/">Lihat Tidesafe</a><a class="tautan" href="#harga" data-buka-tab="tab-tidesafe">Harga Tidesafe</a></div>
     </div>
-    <div class="pr">
-      <div class="kepala"><img src="tidesafe.svg" alt=""><div><div class="eb">Sesudah acara · Mac &amp; Windows</div><h3>Tidesafe</h3></div></div>
-      <p>Backup kartu memori kamera ke HDD dan Google Drive dari laptop.</p>
-      <ul class="daftar"><li>Salinan di HDD dan di Google Drive</li><li>Klien ceklis foto pilihannya</li><li>Vendor dapat folder RAW terseleksi otomatis</li></ul>
-      <div class="harga">Rp 150rb <small>per bulan</small></div>
-      <div class="aksi"><a class="btn u" href="tidesafe/">Lihat Tidesafe</a><a class="btn d" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0AMinta%20aplikasi%20Tidesafe.">Minta aplikasi</a></div>
+    <div class="pilih" style="margin-top:0">
+      <div class="panel">
+        <h3>Klien ceklis foto</h3><p class="k">Di folder Google Drive klien</p>
+        <div class="ceklis"><i style="--t:linear-gradient(160deg,#EAD2B4,#C79A6E)" class="v"></i><i style="--t:linear-gradient(160deg,#D9E6DF,#98B9A8)"></i><i style="--t:linear-gradient(160deg,#F1E4CF,#D6B88E)" class="v"></i><i style="--t:linear-gradient(160deg,#D7DFE6,#93A6B8)" class="v"></i><i style="--t:linear-gradient(160deg,#E8D9D2,#B98F7E)"></i><i style="--t:linear-gradient(160deg,#E2E6D2,#A9B48A)"></i><i style="--t:linear-gradient(160deg,#F0E2C4,#CFAE77)" class="v"></i><i style="--t:linear-gradient(160deg,#DCD8E6,#9E97B8)"></i></div>
+      </div>
+      <div class="panel">
+        <h3>Folder RAW terseleksi</h3><p class="k">Otomatis untuk vendor</p>
+        <ul class="raw"><li>Foto 1 <span>RAW</span></li><li>Foto 3 <span>RAW</span></li><li>Foto 4 <span>RAW</span></li><li>Foto 7 <span>RAW</span></li></ul>
+      </div>
+      <p class="contoh" style="grid-column:1/-1">Contoh: 4 foto dicentang, 4 file RAW yang sama masuk ke folder terseleksi.</p>
     </div>
   </div>
 </div></section>
-<section id="harga"><div class="w">
-  <div class="tengah"><span class="kp">Harga</span>
-  <h2>Harga sederhana, <span class="emas">tanpa biaya tersembunyi</span></h2>
-  <p class="sub">Satu lisensi untuk satu akun Google vendor. Semua paket dalam satu produk berisi fitur yang sama.</p>
-  <div class="saklar" data-saklar role="tablist" aria-label="Pilih produk"><button type="button" role="tab" id="tab-snaptide" data-hash="harga-snaptide" aria-controls="harga-snaptide" aria-selected="true" tabindex="0"><img src="logo.svg" alt="">Snaptide</button><button type="button" role="tab" id="tab-tidesafe" data-hash="harga-tidesafe" aria-controls="harga-tidesafe" aria-selected="false" tabindex="-1"><img src="tidesafe.svg" alt="">Tidesafe</button></div></div>
+
+<section class="seksi"><div class="w jawab">
+  <h2>Foto disimpan di mana?</h2>
+  <div>
+    <p>Di Google Drive akun Anda sendiri, di folder “Snaptide”. Snaptide tidak menyimpan foto Anda di server lain.</p>
+    <p>Snaptide hanya bisa melihat folder dan foto yang dibuatnya sendiri. Folder dan foto lain di Drive Anda tetap pribadi.</p>
+  </div>
+</div></section>
+
+<section id="harga" class="seksi"><div class="w">
+  <div class="kepala-harga">
+    <div><h2 class="judul">Harga</h2><p class="pengantar">Satu lisensi untuk satu akun Google vendor. Tidak ada biaya tersembunyi.</p></div>
+    <div class="saklar" data-saklar role="tablist" aria-label="Pilih produk"><button type="button" role="tab" id="tab-snaptide" data-hash="harga-snaptide" aria-controls="harga-snaptide" aria-selected="true" tabindex="0"><img src="logo.svg" alt="">Snaptide</button><button type="button" role="tab" id="tab-tidesafe" data-hash="harga-tidesafe" aria-controls="harga-tidesafe" aria-selected="false" tabindex="-1"><img src="tidesafe.svg" alt="">Tidesafe</button></div>
+  </div>
   <div id="harga-snaptide" role="tabpanel" aria-labelledby="tab-snaptide">
-    <div class="paket n5"><div class="kartu pk"><h3>Coba</h3><div class="rp">Gratis<small>7 hari</small></div><p class="ket">Semua fitur, tanpa kartu kredit</p><ul class="daftar"><li>Live ke Google Drive Anda</li><li>Galeri tamu lewat QR</li><li>Watermark &amp; preset warna</li></ul><a class="btn d" href="Snaptide.apk" download>Unduh &amp; coba</a></div><div class="kartu pk"><h3>1 event</h3><div class="rp">Rp 50rb<small>/acara</small></div><p class="ket">Aktif 2 hari: hari acara + besoknya</p><ul class="daftar"><li>Live ke Google Drive Anda</li><li>Galeri tamu lewat QR</li><li>Watermark &amp; preset warna</li></ul><a class="btn d" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0APaket%201%20event%20%28Rp%2050.000%29.%20Tanggal%20acara%3A%20%E2%80%A6">Pilih 1 event</a></div><div class="kartu pk"><h3>1 bulan</h3><div class="rp">Rp 150rb<small>/bulan</small></div><p class="ket">Bayar bulanan</p><ul class="daftar"><li>Live ke Google Drive Anda</li><li>Galeri tamu lewat QR</li><li>Watermark &amp; preset warna</li></ul><a class="btn d" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0APaket%201%20bulan%20%28Rp%20150.000%29.">Pilih 1 bulan</a></div><div class="kartu pk"><h3>3 bulan</h3><div class="rp">Rp 450rb<small>per 3 bulan</small></div><p class="ket">Bayar sekali untuk 3 bulan</p><ul class="daftar"><li>Live ke Google Drive Anda</li><li>Galeri tamu lewat QR</li><li>Watermark &amp; preset warna</li></ul><a class="btn d" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0APaket%203%20bulan%20%28Rp%20450.000%29.">Pilih 3 bulan</a></div><div class="kartu pk rek"><span class="tag">Paling hemat</span><h3>1 tahun</h3><div class="rp">Rp 1,5jt<small>per tahun</small></div><p class="ket"><span class="hemat">Hemat Rp 300rb</span>, gratis 2 bulan</p><ul class="daftar"><li>Live ke Google Drive Anda</li><li>Galeri tamu lewat QR</li><li>Watermark &amp; preset warna</li></ul><a class="btn u" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0APaket%201%20tahun%20%28Rp%201.500.000%29.">Pilih 1 tahun</a></div></div>
-    <div class="kartu gabung"><div><h3>Pakai Snaptide + Tidesafe?</h3><p>Tanyakan harga paket gabungan lewat WhatsApp.</p></div><a class="btn d" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0ATanya%20paket%20gabungan%20Snaptide%20%2B%20Tidesafe.">Tanya paket gabungan</a></div>
+    <p class="sama">Semua paket Snaptide berisi fitur yang sama: <b>Live ke Google Drive Anda</b>, <b>galeri tamu lewat QR</b>, <b>watermark &amp; preset warna</b>.</p>
+    <ul class="daftar-harga">
+      <li><span class="pk">Coba</span><span class="rp">Gratis<small>7 hari</small></span><span class="ket">Semua fitur, tanpa kartu kredit</span><a class="ts-button tenang" href="Snaptide.apk" download>Unduh &amp; coba</a></li>
+      <li><span class="pk">1 event</span><span class="rp">Rp 50rb<small>/acara</small></span><span class="ket">Aktif 2 hari: hari acara + besoknya</span><a class="ts-button tenang" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0APaket%201%20event%20%28Rp%2050.000%29.%20Tanggal%20acara%3A%20%E2%80%A6">Pilih 1 event</a></li>
+      <li><span class="pk">1 bulan</span><span class="rp">Rp 150rb<small>/bulan</small></span><span class="ket">Bayar bulanan</span><a class="ts-button tenang" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0APaket%201%20bulan%20%28Rp%20150.000%29.">Pilih 1 bulan</a></li>
+      <li><span class="pk">3 bulan</span><span class="rp">Rp 450rb<small>per 3 bulan</small></span><span class="ket">Bayar sekali untuk 3 bulan</span><a class="ts-button tenang" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0APaket%203%20bulan%20%28Rp%20450.000%29.">Pilih 3 bulan</a></li>
+      <li class="utama"><span class="pk">1 tahun<em>Paling hemat</em></span><span class="rp">Rp 1,5jt<small>per tahun</small></span><span class="ket"><span class="hemat">Hemat Rp 300rb</span>, gratis 2 bulan</span><a class="ts-button" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0APaket%201%20tahun%20%28Rp%201.500.000%29.">Pilih 1 tahun</a></li>
+    </ul>
+    <div class="gabung"><p><b>Pakai Snaptide + Tidesafe?</b> Tanyakan harga paket gabungan lewat WhatsApp.</p><a class="tautan" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Snaptide.%0ATanya%20paket%20gabungan%20Snaptide%20%2B%20Tidesafe.">Tanya paket gabungan</a></div>
   </div>
   <div id="harga-tidesafe" role="tabpanel" aria-labelledby="tab-tidesafe" hidden>
-    <div class="paket n4"><div class="kartu pk"><h3>1 bulan</h3><div class="rp">Rp 150rb<small>/bulan</small></div><p class="ket">Bayar bulanan</p><ul class="daftar"><li>Mac dan Windows</li><li>Backup ke HDD dan Google Drive</li><li>Klien ceklis, RAW terseleksi</li></ul><a class="btn d" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0APaket%201%20bulan%20%28Rp%20150.000%29.">Pilih 1 bulan</a></div><div class="kartu pk rek"><span class="tag">Pilihan tengah</span><h3>3 bulan</h3><div class="rp">Rp 405rb<small>per 3 bulan</small></div><p class="ket"><span class="hemat">Hemat Rp 45rb</span> dibanding bulanan</p><ul class="daftar"><li>Mac dan Windows</li><li>Backup ke HDD dan Google Drive</li><li>Klien ceklis, RAW terseleksi</li></ul><a class="btn u" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0APaket%203%20bulan%20%28Rp%20405.000%29.">Pilih 3 bulan</a></div><div class="kartu pk"><h3>1 tahun</h3><div class="rp">Rp 1,5jt<small>per tahun</small></div><p class="ket"><span class="hemat">Hemat Rp 300rb</span> dibanding bulanan</p><ul class="daftar"><li>Mac dan Windows</li><li>Backup ke HDD dan Google Drive</li><li>Klien ceklis, RAW terseleksi</li></ul><a class="btn d" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0APaket%201%20tahun%20%28Rp%201.500.000%29.">Pilih 1 tahun</a></div><div class="kartu pk"><h3>Snaptide + Tidesafe</h3><div class="rp">Tanya harga<small>paket gabungan</small></div><p class="ket">Untuk vendor yang memakai keduanya</p><ul class="daftar"><li>Snaptide saat acara</li><li>Tidesafe sesudah acara</li></ul><a class="btn d" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0ATanya%20paket%20gabungan%20Snaptide%20%2B%20Tidesafe.">Tanya harga</a></div></div>
+    <p class="sama">Semua paket Tidesafe berisi fitur yang sama: <b>Mac dan Windows</b>, <b>backup ke HDD dan Google Drive</b>, <b>klien ceklis, RAW terseleksi</b>.</p>
+    <ul class="daftar-harga">
+      <li><span class="pk">1 bulan</span><span class="rp">Rp 150rb<small>/bulan</small></span><span class="ket">Bayar bulanan</span><a class="ts-button tenang" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0APaket%201%20bulan%20%28Rp%20150.000%29.">Pilih 1 bulan</a></li>
+      <li class="utama"><span class="pk">3 bulan<em>Pilihan tengah</em></span><span class="rp">Rp 405rb<small>per 3 bulan</small></span><span class="ket"><span class="hemat">Hemat Rp 45rb</span> dibanding bulanan</span><a class="ts-button" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0APaket%203%20bulan%20%28Rp%20405.000%29.">Pilih 3 bulan</a></li>
+      <li><span class="pk">1 tahun</span><span class="rp">Rp 1,5jt<small>per tahun</small></span><span class="ket"><span class="hemat">Hemat Rp 300rb</span> dibanding bulanan</span><a class="ts-button tenang" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0APaket%201%20tahun%20%28Rp%201.500.000%29.">Pilih 1 tahun</a></li>
+      <li><span class="pk">Snaptide + Tidesafe</span><span class="rp">Tanya harga<small>paket gabungan</small></span><span class="ket">Untuk vendor yang memakai keduanya: Snaptide saat acara, Tidesafe sesudah acara</span><a class="ts-button tenang" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0ATanya%20paket%20gabungan%20Snaptide%20%2B%20Tidesafe.">Tanya harga</a></li>
+    </ul>
   </div>
   <p class="catatan">Bayar lewat transfer SeaBank 9015 3979 1010 a.n. M. Isra Hasan, lalu kirim bukti lewat WhatsApp 0823-5784-2732.</p>
 </div></section>
 
-<section id="unduh" class="alt"><div class="w">
-  <div class="tengah"><span class="kp">Unduh</span><h2>Pasang di <span class="emas">perangkat Anda</span></h2><p class="sub">Snaptide untuk HP saat acara, Tidesafe untuk laptop sesudah acara. Setiap aplikasi punya panduan instal.</p></div>
-  <div class="grid4"><div class="kartu dl">
-  <div class="atas"><div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M8 9a4 4 0 018 0M9 6.5L7.5 4.5M15 6.5l1.5-2M9.5 12.5h0M14.5 12.5h0"/></svg></div><div><div class="prod">Snaptide</div><h3>Android</h3></div></div>
-  <p class="meta">Versi 0.9.13 · HP Android 8 ke atas dengan USB OTG. Colok kamera dengan kabel.</p>
-  <a class="btn u" href="Snaptide.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Unduh APK</a>
-  <a class="pan" href="panduan/snaptide-android/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/></svg>Panduan instal</a>
-</div><div class="kartu dl">
-  <div class="atas"><div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><div><div class="prod">Snaptide</div><h3>iPhone</h3></div></div>
-  <p class="meta">Web app lewat Safari. Pilih foto dari Galeri atau File, lalu unggah ke Drive Anda.</p>
-  <a class="btn d" href="iphone.html">Buka Snaptide iPhone</a>
-  <a class="pan" href="panduan/snaptide-iphone/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/></svg>Panduan instal</a>
-</div><div class="kartu dl">
-  <div class="atas"><div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></div><div><div class="prod">Tidesafe</div><h3>Mac</h3></div></div>
-  <p class="meta">Backup kartu ke HDD dan Google Drive dari laptop Mac.</p>
-  <a class="btn u" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0AMinta%20aplikasi%20Tidesafe%20untuk%20Mac."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5"/></svg>Minta lewat WhatsApp</a><p class="kecil">Aplikasi dikirim lewat WhatsApp</p>
-  <a class="pan" href="panduan/tidesafe-mac/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/></svg>Panduan instal</a>
-</div><div class="kartu dl">
-  <div class="atas"><div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 13h7.5v7L3 19zM12.5 13H21v8l-8.5-1.2z"/></svg></div><div><div class="prod">Tidesafe</div><h3>Windows</h3></div></div>
-  <p class="meta">Backup kartu ke HDD dan Google Drive dari laptop Windows.</p>
-  <a class="btn u" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0AMinta%20aplikasi%20Tidesafe%20untuk%20Windows."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5"/></svg>Minta lewat WhatsApp</a><p class="kecil">Aplikasi dikirim lewat WhatsApp</p>
-  <a class="pan" href="panduan/tidesafe-windows/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/></svg>Panduan instal</a>
-</div></div>
+<section id="unduh" class="seksi krem2"><div class="w">
+  <h2 class="judul">Pasang di perangkat Anda</h2>
+  <p class="pengantar">Snaptide untuk HP saat acara, Tidesafe untuk laptop sesudah acara. Setiap aplikasi punya panduan instal.</p>
+  <ul class="perangkat"><li><span class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M8 9a4 4 0 018 0M9 6.5L7.5 4.5M15 6.5l1.5-2"/></svg></span><h3>Android<small>Snaptide</small></h3><p class="meta">Versi 0.9.13 · HP Android 8 ke atas dengan USB OTG. Colok kamera dengan kabel.</p><div class="tindak"><a class="ts-button" href="Snaptide.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Unduh APK</a><a class="tautan" href="panduan/snaptide-android/">Panduan instal</a></div></li><li><span class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>iPhone<small>Snaptide</small></h3><p class="meta">Web app lewat Safari. Pilih foto dari Galeri atau File, lalu unggah ke Drive Anda.</p><div class="tindak"><a class="ts-button tenang" href="iphone.html">Buka Snaptide iPhone</a><a class="tautan" href="panduan/snaptide-iphone/">Panduan instal</a></div></li><li><span class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span><h3>Mac<small>Tidesafe</small></h3><p class="meta">Backup kartu ke HDD dan Google Drive dari laptop Mac. Aplikasi dikirim lewat WhatsApp.</p><div class="tindak"><a class="ts-button" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0AMinta%20aplikasi%20Tidesafe%20untuk%20Mac."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5"/></svg>Minta lewat WhatsApp</a><a class="tautan" href="panduan/tidesafe-mac/">Panduan instal</a></div></li><li><span class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 13h7.5v7L3 19zM12.5 13H21v8l-8.5-1.2z"/></svg></span><h3>Windows<small>Tidesafe</small></h3><p class="meta">Backup kartu ke HDD dan Google Drive dari laptop Windows. Aplikasi dikirim lewat WhatsApp.</p><div class="tindak"><a class="ts-button" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20pakai%20Tidesafe.%0AMinta%20aplikasi%20Tidesafe%20untuk%20Windows."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5"/></svg>Minta lewat WhatsApp</a><a class="tautan" href="panduan/tidesafe-windows/">Panduan instal</a></div></li></ul>
 </div></section>
 
-<section id="bayar"><div class="w">
-  <div class="kartu bayar">
-    <div>
-      <h3>Cara berlangganan</h3>
-      <ol>
-        <li>Transfer sesuai paket ke rekening <b>SeaBank</b> di samping.</li>
-        <li>Kirim <b>bukti transfer</b> dan <b>Gmail</b> yang dipakai untuk Google Drive lewat WhatsApp.</li>
-        <li>Setelah dikonfirmasi, lisensi di aplikasi aktif sendiri. Bisa juga ketuk <b>Cek pembayaran</b>.</li>
-      </ol>
-    </div>
-    <div class="rekening">
-      <small>SeaBank</small>
-      <div class="nr"><b>9015 3979 1010</b><button type="button" data-salin="901539791010">Salin</button></div>
-      <div class="an">a.n. M. Isra Hasan</div>
-      <a class="btn u" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Tidekit.">WhatsApp 0823-5784-2732</a>
-    </div>
+<section id="bayar" class="seksi"><div class="w bayar">
+  <div>
+    <h2 class="judul">Cara berlangganan</h2>
+    <ol>
+      <li>Transfer sesuai paket ke rekening <b>SeaBank</b>.</li>
+      <li>Kirim <b>bukti transfer</b> dan <b>Gmail</b> yang dipakai untuk Google Drive lewat WhatsApp.</li>
+      <li>Setelah dikonfirmasi, lisensi di aplikasi aktif sendiri. Bisa juga ketuk <b>Cek pembayaran</b>.</li>
+    </ol>
+  </div>
+  <div class="rekening">
+    <small>SeaBank</small>
+    <div class="nr"><b>9015 3979 1010</b><button type="button" data-salin="901539791010">Salin</button></div>
+    <div class="an">a.n. M. Isra Hasan</div>
+    <a class="ts-button" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Tidekit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5"/></svg>WhatsApp 0823-5784-2732</a>
   </div>
 </div></section>
 
 </main>
-<div class="pita"><div class="w"><div class="isi">
+<section class="penutup"><div class="w">
   <div><h2>Ada yang ingin ditanyakan?</h2><p>Tanya soal Snaptide, Tidesafe, atau paket gabungan Snaptide + Tidesafe lewat WhatsApp.</p></div>
-  <div class="cta"><a class="btn h" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Tidekit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5"/></svg>Tanya lewat WhatsApp</a></div>
-</div></div></div>
-
+  <a class="ts-button gelap" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Tidekit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5"/></svg>Tanya lewat WhatsApp</a>
+</div></section>
 <footer class="kaki-situs"><div class="w">
   <div class="kol">
     <div class="merk">

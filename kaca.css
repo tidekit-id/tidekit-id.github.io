@@ -1,0 +1,255 @@
+/* Tidekit · lapisan gaya "kaca".
+   Dipasang SESUDAH tidekit.css. Semua aturan diawali html.kaca, jadi tanpa kelas itu
+   halaman tampil seperti biasa. Varian:
+     html.kaca                 malam biru-hijau + kaca (bawaan)
+     html.kaca.kaca-terang     latar terang
+     html.kaca.kaca-polos      kaca mati: kartu padat
+     html.kaca[data-aksen=…]   matcha (bawaan) · teal · langit · amber · mawar · lila
+   Tanpa CSS nesting; setiap backdrop-filter punya -webkit- untuk Safari. */
+
+/* ---------- 1. Warna dasar (malam) ---------- */
+html.kaca{
+  --kaca-dasar:#0B1512;--kaca-dasar2:#0E1D24;
+  --paper:#0C1714;--paper2:#15231F;--surface:#15241F;--ink:#F3EEDF;--mut:#C3CEC6;--line:rgb(255 255 255 / .13);
+  --ok:#7FD69C;--wait:#F2CB78;--waitBg:#3A2E15;
+  --kaca-pucat:#A9B8AF;
+  --kaca-permukaan:rgb(255 255 255 / .055);
+  --kaca-permukaan2:rgb(255 255 255 / .085);
+  --kaca-padat:#14221E;
+  --kaca-tepi:rgb(255 255 255 / .13);
+  --kaca-kilap:inset 0 1px 0 rgb(255 255 255 / .07);
+  --kaca-bayang:0 18px 48px rgb(0 0 0 / .32);
+  --kaca-saring:blur(16px) saturate(140%);
+  --kaca-huruf:rgb(243 238 223 / .12);
+  --kaca-layar:rgb(4 10 9 / .45);
+  --kaca-isi:rgb(255 255 255 / .045);
+  --kaca-veil:rgb(11 21 18 / .9);
+  /* aksen bawaan: matcha */
+  --m1:#C9DB9C;--m2:#8FAE5D;--mText:#C9DB9C;--onM:#1A2410;
+  --kaca-glow:rgb(143 174 93 / .15);--kaca-glow2:rgb(59 122 140 / .14);
+  color-scheme:dark;
+}
+html.kaca[data-aksen=teal]{--m1:#A6E3D6;--m2:#45A896;--mText:#9EDFD1;--onM:#08231E;--kaca-glow:rgb(69 168 150 / .15)}
+html.kaca[data-aksen=langit]{--m1:#B3D7F7;--m2:#5B9BD9;--mText:#A9D2F5;--onM:#0A1B2D;--kaca-glow:rgb(91 155 217 / .15)}
+html.kaca[data-aksen=amber]{--m1:#F5D88F;--m2:#D9A03A;--mText:#F2D080;--onM:#2A1B00;--kaca-glow:rgb(217 160 58 / .14)}
+html.kaca[data-aksen=mawar]{--m1:#F6BCCB;--m2:#DB6F90;--mText:#F4B3C4;--onM:#2D0A16;--kaca-glow:rgb(219 111 144 / .14)}
+html.kaca[data-aksen=lila]{--m1:#D3C4F4;--m2:#9479DA;--mText:#CDBDF2;--onM:#1A1033;--kaca-glow:rgb(148 121 218 / .15)}
+
+/* ---------- 2. Varian terang ---------- */
+html.kaca.kaca-terang{
+  --kaca-dasar:#F3F0E6;--kaca-dasar2:#E4ECE7;
+  --paper:#F3F0E6;--paper2:#EAE6DA;--surface:#FFFFFF;--ink:#16130E;--mut:#4A554D;--line:rgb(22 19 14 / .12);
+  --ok:#22683B;--wait:#6E4C00;--waitBg:#F8EDD3;
+  --kaca-pucat:#515E56;
+  --kaca-permukaan:rgb(255 255 255 / .55);
+  --kaca-permukaan2:rgb(255 255 255 / .7);
+  --kaca-padat:#FFFFFF;
+  --kaca-tepi:rgb(255 255 255 / .75);
+  --kaca-kilap:inset 0 1px 0 rgb(255 255 255 / .6),0 0 0 1px rgb(22 19 14 / .06);
+  --kaca-bayang:0 18px 44px rgb(40 50 40 / .12);
+  --kaca-huruf:rgb(22 19 14 / .1);
+  --kaca-layar:rgb(255 255 255 / .55);
+  --kaca-isi:rgb(255 255 255 / .6);
+  --kaca-veil:rgb(243 240 230 / .9);
+  --mText:#3F5A1E;
+  --kaca-glow:rgb(143 174 93 / .16);--kaca-glow2:rgb(59 122 140 / .1);
+  color-scheme:light;
+}
+html.kaca.kaca-terang[data-aksen=teal]{--mText:#155E53}
+html.kaca.kaca-terang[data-aksen=langit]{--mText:#1F5285}
+html.kaca.kaca-terang[data-aksen=amber]{--mText:#6E4900}
+html.kaca.kaca-terang[data-aksen=mawar]{--mText:#8E2849}
+html.kaca.kaca-terang[data-aksen=lila]{--mText:#5A3EA3}
+
+/* ---------- 3. Kaca mati, atau browser tanpa backdrop-filter: kartu padat ---------- */
+html.kaca.kaca-polos{--kaca-permukaan:var(--kaca-padat);--kaca-permukaan2:var(--kaca-padat);--kaca-saring:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html.kaca{--kaca-permukaan:var(--kaca-padat);--kaca-permukaan2:var(--kaca-padat)}
+}
+@media(prefers-reduced-transparency:reduce){
+  html.kaca{--kaca-permukaan:var(--kaca-padat);--kaca-permukaan2:var(--kaca-padat);--kaca-saring:none}
+}
+
+/* ---------- 4. Latar: gradasi malam, cahaya aksen, tekstur huruf ---------- */
+html.kaca body{background:transparent;color:var(--ink)}
+/* lapisan 1: tekstur karakter ASCII (gambar SVG statis 288 px, dipakai sebagai mask
+   supaya warnanya ikut variabel). Satu gambar kecil, tidak dianimasikan. */
+html.kaca body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:var(--kaca-huruf);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='288' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='11' font-weight='600' text-anchor='middle'%3E%3Ctext fill-opacity='0.35' x='12 28 52 68 108 156 204 60 116 164 196 268 108 132 156 172 220 28 284 28 36 76 132 212 236 44 60 76 84 108 156 196 260 284 60 116 140 268 284 84 108 132 204 236 268 276 84 148 180 36 60 172 180 212 36 84 116 204 260 268 60 100 116 140 220 228 244 284 4 36 76 100 116 284 12 100 116 132 156 204 220 236 284 12 60 124 164 212 244 4 12 20 148 156 196' y='13 13 13 13 13 13 13 31 31 31 31 31 49 49 49 49 49 67 67 85 85 85 85 85 85 103 103 103 103 103 103 103 103 103 121 121 121 121 121 139 139 139 139 139 139 139 157 157 157 175 175 175 175 175 193 193 193 193 193 193 211 211 211 211 211 211 211 211 229 229 229 229 229 229 247 247 247 247 247 247 247 247 247 265 265 265 265 265 265 283 283 283 283 283 283'%3E:--.:.-.:.:.-::::----.-:-.:.--...:-::-...:--:-.-.:::.::-...:-.:...-..-::.:-:.--::-:.--:-.::..--%3C/text%3E%3Ctext fill-opacity='0.6' x='36 84 252 36 52 228 244 284 148 212 228 228 260 4 124 180 92 188 28 140 92 52 4 44 52 92 124 252 68 164' y='31 31 31 49 49 49 49 49 67 67 67 85 85 103 103 121 157 157 175 175 193 229 247 247 247 247 247 247 265 283'%3E+==%5C_/=+%5C%5C+_+++%5C=+%5C_+_=__++//%5C%3C/text%3E%3Ctext fill-opacity='1' x='124 220 172 284 76 100 172 108 228 44 60 220 276 36 196 20 180 196 180' y='67 67 121 139 157 157 157 175 175 193 193 193 193 211 229 265 265 265 283'%3E]%23*[]%23[*[%23*[%23]][[[[%3C/text%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='288' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='11' font-weight='600' text-anchor='middle'%3E%3Ctext fill-opacity='0.35' x='12 28 52 68 108 156 204 60 116 164 196 268 108 132 156 172 220 28 284 28 36 76 132 212 236 44 60 76 84 108 156 196 260 284 60 116 140 268 284 84 108 132 204 236 268 276 84 148 180 36 60 172 180 212 36 84 116 204 260 268 60 100 116 140 220 228 244 284 4 36 76 100 116 284 12 100 116 132 156 204 220 236 284 12 60 124 164 212 244 4 12 20 148 156 196' y='13 13 13 13 13 13 13 31 31 31 31 31 49 49 49 49 49 67 67 85 85 85 85 85 85 103 103 103 103 103 103 103 103 103 121 121 121 121 121 139 139 139 139 139 139 139 157 157 157 175 175 175 175 175 193 193 193 193 193 193 211 211 211 211 211 211 211 211 229 229 229 229 229 229 247 247 247 247 247 247 247 247 247 265 265 265 265 265 265 283 283 283 283 283 283'%3E:--.:.-.:.:.-::::----.-:-.:.--...:-::-...:--:-.-.:::.::-...:-.:...-..-::.:-:.--::-:.--:-.::..--%3C/text%3E%3Ctext fill-opacity='0.6' x='36 84 252 36 52 228 244 284 148 212 228 228 260 4 124 180 92 188 28 140 92 52 4 44 52 92 124 252 68 164' y='31 31 31 49 49 49 49 49 67 67 67 85 85 103 103 121 157 157 175 175 193 229 247 247 247 247 247 247 265 283'%3E+==%5C_/=+%5C%5C+_+++%5C=+%5C_+_=__++//%5C%3C/text%3E%3Ctext fill-opacity='1' x='124 220 172 284 76 100 172 108 228 44 60 220 276 36 196 20 180 196 180' y='67 67 121 139 157 157 157 175 175 193 193 193 193 211 229 265 265 265 283'%3E]%23*[]%23[*[%23*[%23]][[[[%3C/text%3E%3C/svg%3E");
+  -webkit-mask-size:288px 288px;mask-size:288px 288px;
+  -webkit-mask-repeat:repeat;mask-repeat:repeat;
+}
+/* lapisan 2: gradasi malam + cahaya aksen + tirai atas/bawah. Di atas tekstur. */
+html.kaca body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,var(--kaca-veil) 0,transparent 96px,transparent calc(100% - 90px),var(--kaca-veil) 100%),
+    radial-gradient(60% 55% at 78% 8%,var(--kaca-glow),transparent 70%),
+    radial-gradient(45% 50% at 10% 55%,var(--kaca-glow2),transparent 70%),
+    radial-gradient(50% 45% at 90% 95%,var(--kaca-glow),transparent 70%);
+}
+/* gradasi dasar ada di html (tidak fixed, supaya ringan di iOS) */
+html.kaca{background:linear-gradient(170deg,var(--kaca-dasar) 0%,var(--kaca-dasar2) 100%) var(--kaca-dasar)}
+@media(prefers-reduced-motion:no-preference){
+  html.kaca body::before{animation:kaca-muncul 1.4s ease-out both}
+  @keyframes kaca-muncul{from{opacity:0}to{opacity:1}}
+}
+
+/* Ombak ASCII di belakang pembuka (dibuat kaca.js, statis) */
+.kaca-ombak{display:none}
+html.kaca .kaca-ombak{display:block;position:absolute;z-index:-1;top:64px;right:0;width:min(62vw,880px);height:min(560px,70vh);overflow:hidden;pointer-events:none;color:var(--mText);opacity:.3;
+  -webkit-mask-image:linear-gradient(100deg,transparent 0%,#000 45%,#000 75%,transparent 100%);mask-image:linear-gradient(100deg,transparent 0%,#000 45%,#000 75%,transparent 100%)}
+html.kaca.kaca-terang .kaca-ombak{opacity:.28}
+html.kaca .kaca-ombak pre{margin:0;font:600 12px/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;letter-spacing:.06em}
+@media(max-width:760px){
+  html.kaca .kaca-ombak{width:100%;height:300px;top:60px;opacity:.18;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}
+  html.kaca .kaca-ombak pre{font-size:10px}
+}
+
+/* ---------- 5. Judul: baris pertama krem terang, baris kedua pudar ---------- */
+html.kaca h1,html.kaca h2,html.kaca h3{color:var(--ink)}
+html.kaca .kaca-pucat{color:var(--kaca-pucat)}
+html.kaca .buka > .title{letter-spacing:-.015em}
+html.kaca .buka > .context b,html.kaca .sama b,html.kaca .gabung b,html.kaca .bayar ol b,html.kaca .kamera b,html.kaca .antrean .kepala b{color:var(--ink)}
+
+/* ---------- 6. Permukaan kaca ---------- */
+html.kaca .hp,html.kaca .appmock,html.kaca .antrean,html.kaca .panel,html.kaca .kartu,html.kaca .rekening,
+html.kaca .duo > div,html.kaca .daftar-harga,html.kaca .perangkat,html.kaca .indeks,html.kaca .faq,
+html.kaca .langkah-list,html.kaca .fitur dl,html.kaca .penutup .w,html.kaca.kaca-privasi main.w{
+  background:var(--kaca-permukaan);
+  -webkit-backdrop-filter:var(--kaca-saring);backdrop-filter:var(--kaca-saring);
+  border:1px solid var(--kaca-tepi);
+  box-shadow:var(--kaca-kilap),var(--kaca-bayang);
+}
+html.kaca .panel,html.kaca .kartu,html.kaca .antrean,html.kaca .appmock{border-radius:20px}
+html.kaca .hp{border-radius:34px}
+html.kaca .hp .layar{background:var(--kaca-layar)}
+html.kaca .antrean li,html.kaca .antrean-mini li{background:var(--kaca-isi)}
+html.kaca .appmock .bar{border-bottom-color:var(--line)}
+html.kaca .appmock .track{background:var(--line)}
+html.kaca .ui,html.kaca kbd,html.kaca .krem2 .ui{background:var(--kaca-isi);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+html.kaca .jalur .ikon,html.kaca .alur-kartu .ikon{color:var(--ink)}
+html.kaca .jalur > rect:not(.paket-foto){fill:var(--kaca-dasar)}
+
+/* seksi selang-seling: tanpa pita padat, latar tetap terlihat */
+html.kaca .seksi.krem2{background:transparent}
+html.kaca .rute li::before,html.kaca .krem2 .rute li::before{background:var(--kaca-dasar)}
+
+/* Dua produk: dua kartu kaca berdampingan */
+html.kaca .duo{gap:clamp(14px,2vw,24px);max-width:var(--max);margin:0 auto;padding:0 var(--side) clamp(1rem,3vw,2rem)}
+html.kaca .duo > div{border-radius:24px;padding:clamp(1.75rem,3.5vw,3rem)}
+html.kaca .duo > div:first-child,html.kaca .duo > div:last-child{background:var(--kaca-permukaan);color:var(--ink)}
+html.kaca .duo > div:last-child .mut,html.kaca .duo > div:last-child .batas,html.kaca .duo > div:last-child .waktu,html.kaca .duo .waktu{color:var(--mut)}
+html.kaca .duo > div:last-child .tautan{color:var(--mText)}
+
+/* Daftar harga, perangkat, indeks, tanya jawab: satu kaca berisi baris */
+html.kaca .daftar-harga,html.kaca .perangkat,html.kaca .indeks{border-radius:24px;padding:4px clamp(16px,2.4vw,28px)}
+html.kaca .daftar-harga > li:first-child,html.kaca .perangkat > li:first-child,html.kaca .indeks > li:first-child{border-top-color:transparent}
+html.kaca .faq{border-radius:24px;padding:0 clamp(16px,2.4vw,28px);border-bottom:1px solid var(--kaca-tepi)}
+html.kaca .faq > details:first-child{border-top-color:transparent}
+html.kaca .langkah-list{border-radius:24px;padding:0 clamp(16px,2.4vw,28px) 0 clamp(16px,2.4vw,28px)}
+html.kaca .langkah-list > li{padding-left:44px}
+html.kaca .langkah-list > li:first-child{border-top-color:transparent}
+html.kaca .fitur dl{border-radius:24px;padding:4px clamp(16px,2.4vw,28px)}
+html.kaca .fitur dl > dt:first-of-type,html.kaca .fitur dl > dt:first-of-type + dd{border-top-color:transparent}
+html.kaca .daftar-harga li.utama{background:linear-gradient(135deg,var(--kaca-glow),var(--kaca-permukaan2));color:var(--ink);box-shadow:inset 0 0 0 1px var(--m2);margin:6px -14px;padding:22px 14px}
+html.kaca .daftar-harga li.utama .rp small,html.kaca .daftar-harga li.utama .ket{color:var(--mut)}
+html.kaca .daftar-harga li.utama .hemat{color:var(--ok)}
+html.kaca .daftar-harga li.utama .pk em{color:var(--mText)}
+html.kaca .perangkat .os,html.kaca .krem2 .perangkat .os{background:var(--kaca-isi);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Rekening */
+html.kaca .rekening{color:var(--ink);border-radius:24px}
+html.kaca .rekening small,html.kaca .rekening .an{color:var(--mut)}
+html.kaca .rekening button{background:var(--kaca-isi);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Penutup: kaca dengan cahaya aksen, bukan pita hijau padat */
+html.kaca .penutup{background:transparent;color:var(--ink);padding-block:clamp(2.5rem,6vw,5rem)}
+html.kaca .penutup .w{border-radius:28px;padding:clamp(1.75rem,4vw,3.5rem);background:radial-gradient(80% 120% at 100% 0%,var(--kaca-glow),transparent 70%),var(--kaca-permukaan);max-width:calc(var(--max) - 2 * var(--side))}
+html.kaca .penutup p{color:var(--mut)}
+@media(max-width:760px){html.kaca .penutup .w{margin-inline:var(--side)}}
+
+/* Kepala situs: bilah kaca */
+html.kaca .kepala-situs{background:rgb(11 21 18 / .55);border-bottom:1px solid var(--kaca-tepi);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+html.kaca.kaca-terang .kepala-situs{background:rgb(243 240 230 / .65)}
+html.kaca.kaca-polos .kepala-situs{background:var(--kaca-dasar);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.kaca .kepala-situs nav > .ts-routes[popover]{background:#0F1C19;color:var(--ink);box-shadow:0 0 0 1px var(--kaca-tepi),0 18px 40px rgb(0 0 0 / .45)}
+html.kaca.kaca-terang .kepala-situs nav > .ts-routes[popover]{background:#FFFFFF}
+
+/* Kaki situs: ruang di bawah supaya pemilih warna tidak menutupi baris terakhir */
+html.kaca .kaki-situs{padding-bottom:112px;color:var(--mut)}
+html.kaca .kaki-situs .bawah{border-top-color:var(--line)}
+
+/* ---------- 7. Tombol ---------- */
+html.kaca .ts-button{--ts-fill:linear-gradient(135deg,var(--m1),var(--m2));--ts-label:var(--onM)}
+html.kaca .ts-button:not(.tenang):not(.gelap){box-shadow:0 8px 24px var(--kaca-glow)}
+html.kaca .ts-button.gelap,html.kaca .duo > div:last-child .ts-button.gelap{--ts-fill:var(--ink);--ts-label:var(--kaca-dasar)}
+html.kaca .ts-button.tenang{--ts-fill:var(--kaca-permukaan2);--ts-label:var(--ink);-webkit-backdrop-filter:var(--kaca-saring);backdrop-filter:var(--kaca-saring)}
+html.kaca .ts-button.tenang::before{box-shadow:inset 0 0 0 1px var(--kaca-tepi),inset 0 1px 0 rgb(255 255 255 / .08)}
+html.kaca.kaca-polos .ts-button.tenang{--ts-fill:var(--surface)}
+html.kaca .btn.u{background:linear-gradient(135deg,var(--m1),var(--m2));color:var(--onM)}
+html.kaca .btn.d{background:var(--kaca-permukaan2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--kaca-tepi)}
+html.kaca .btn.h{background:var(--ink);color:var(--kaca-dasar)}
+html.kaca .kepala-situs nav a[data-ts-keep]{background:linear-gradient(135deg,var(--m1),var(--m2));color:var(--onM)}
+html.kaca .kepala-situs nav > .ts-routes[popover] a[data-ts-keep]{background:none;color:inherit}
+html.kaca .hp .simpan{background:linear-gradient(135deg,var(--m1),var(--m2));color:var(--onM)}
+html.kaca .saklar,html.kaca .saklar-sinyal{background:var(--kaca-permukaan);box-shadow:inset 0 0 0 1px var(--kaca-tepi);-webkit-backdrop-filter:var(--kaca-saring);backdrop-filter:var(--kaca-saring)}
+html.kaca .saklar button,html.kaca .saklar-sinyal button{color:var(--mut)}
+html.kaca .saklar button[aria-selected="true"],html.kaca .saklar-sinyal button[aria-pressed="true"]{background:var(--ink);color:var(--kaca-dasar)}
+html.kaca :focus-visible{outline-color:var(--m1)}
+html.kaca.kaca-terang :focus-visible{outline-color:var(--mText)}
+
+/* Tautan & angka berwarna aksen */
+html.kaca .tautan,html.kaca details a,html.kaca .remah a,html.kaca .indeks .buka-p,html.kaca .ukuran .angka span{color:var(--mText)}
+html.kaca .ukuran p.angka{color:var(--ink)}
+
+/* ---------- 8. Halaman privasi (gaya sendiri, tanpa tidekit.css) ---------- */
+html.kaca.kaca-privasi{--bg:transparent;--laut:transparent;--buih:var(--mText);--tautan:var(--mText);--aksen:var(--m2)}
+html.kaca.kaca-privasi body{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html.kaca.kaca-privasi header{background:transparent;color:var(--ink)}
+html.kaca.kaca-privasi .logo{color:var(--ink)}
+html.kaca.kaca-privasi header p{color:var(--mut)}
+html.kaca.kaca-privasi main.w{border-radius:24px;padding:clamp(20px,4vw,40px);margin-bottom:40px}
+@media(max-width:800px){html.kaca.kaca-privasi main.w{margin-inline:12px}}
+html.kaca.kaca-privasi footer{background:transparent;color:var(--mut);padding-bottom:112px}
+html.kaca.kaca-privasi footer a{color:var(--ink)}
+html.kaca.kaca-privasi main a{color:var(--mText)}
+html.kaca.kaca-privasi #english{border-top-color:var(--line)}
+
+/* ---------- 9. Pemilih warna di pojok kanan bawah ---------- */
+.kaca-pemilih{display:none}
+html.kaca .kaca-pemilih{display:flex;position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));align-items:flex-end;gap:8px;font:600 13px/1.2 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+html.kaca[data-kaca-editor] .kaca-pemilih{display:none}
+.kaca-panel{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:rgb(16 30 27 / .62);border:1px solid var(--kaca-tepi);box-shadow:var(--kaca-kilap),0 12px 32px rgb(0 0 0 / .35);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+html.kaca.kaca-terang .kaca-panel{background:rgb(255 255 255 / .72);box-shadow:var(--kaca-kilap),0 12px 32px rgb(40 50 40 / .16)}
+html.kaca.kaca-polos .kaca-panel{background:var(--kaca-padat);-webkit-backdrop-filter:none;backdrop-filter:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.kaca .kaca-panel{background:var(--kaca-padat)}}
+.kaca-panel[hidden]{display:none}
+.kaca-titik{display:flex;gap:2px;justify-content:flex-end}
+.kaca-titik button{width:28px;height:28px;padding:0;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.kaca-titik button i{display:block;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:inset 0 0 0 1px rgb(255 255 255 / .25)}
+.kaca-titik button[aria-checked="true"] i{box-shadow:0 0 0 2px var(--kaca-dasar),0 0 0 4px currentColor}
+.kaca-alat{display:flex;gap:4px;justify-content:flex-end}
+.kaca-alat button{font:inherit;min-height:30px;padding:0 10px;border-radius:9px;border:0;cursor:pointer;color:var(--mut);background:transparent;box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;gap:6px}
+.kaca-alat button[aria-pressed="true"]{color:var(--kaca-dasar);background:var(--ink);box-shadow:none}
+.kaca-alat svg{width:14px;height:14px;flex:none}
+.kaca-buka{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--kaca-tepi);cursor:pointer;padding:0;display:grid;place-items:center;color:var(--onM);background:linear-gradient(135deg,var(--m1),var(--m2));box-shadow:0 8px 22px rgb(0 0 0 / .3)}
+.kaca-buka svg{width:20px;height:20px}
+.kaca-pemilih :focus-visible{outline:3px solid var(--m1);outline-offset:2px}
+html.kaca.kaca-terang .kaca-pemilih :focus-visible{outline-color:var(--mText)}
+@media(pointer:coarse),(max-width:760px){
+  .kaca-titik button{width:44px;height:44px}
+  .kaca-titik button i{width:22px;height:22px}
+  .kaca-alat button{min-height:44px;padding:0 12px;font-size:14px}
+  .kaca-titik{gap:0}
+  .kaca-panel{padding:8px}
+}
+@media(max-width:380px){.kaca-titik button{width:40px}}
+@media(prefers-reduced-motion:no-preference){
+  .kaca-titik button i{transition:transform .18s ease}
+  .kaca-titik button:hover i{transform:scale(1.12)}
+}
+@media(forced-colors:active){.kaca-titik button i{forced-color-adjust:none}.kaca-alat button[aria-pressed="true"]{border:2px solid CanvasText}}
